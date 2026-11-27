@@ -45,7 +45,6 @@ def cube(name, loc, scale, material, bevel=.08, parent=None):
     o.data.materials.append(material)
     if bevel:
         mod=o.modifiers.new("Soft geometric edges","BEVEL"); mod.width=bevel; mod.segments=2
-        o.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
     if parent: o.parent=parent
     return o
 
@@ -138,10 +137,13 @@ def environment():
     bpy.ops.object.camera_add(location=(7,-12,6))
     cam=bpy.context.object; cam.name="Preview_Camera"; cam.rotation_euler=(math.radians(68),0,math.radians(28))
     bpy.context.scene.camera=cam
-    # Blender 3.x (Ubuntu apt) uses BLENDER_EEVEE; newer builds use EEVEE_NEXT.
-    bpy.context.scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
-    bpy.context.scene.render.resolution_x=1080; bpy.context.scene.render.resolution_y=1920
-    bpy.context.scene.render.resolution_percentage=50
+    # Workbench is stable on headless CI and still previews the material palette.
+    bpy.context.scene.render.engine="BLENDER_WORKBENCH"
+    bpy.context.scene.display.shading.light="STUDIO"
+    bpy.context.scene.display.shading.color_type="MATERIAL"
+    bpy.context.scene.display.shading.show_shadows=True
+    bpy.context.scene.render.resolution_x=540; bpy.context.scene.render.resolution_y=960
+    bpy.context.scene.render.resolution_percentage=100
     bpy.context.scene.frame_end=48
 
 def main():
@@ -155,9 +157,11 @@ def main():
     make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
     environment()
     out_dir=os.path.abspath(os.getcwd())
+    # Save the editable scene before preview rendering so the main asset survives
+    # even if a headless renderer fails on a runner.
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir,"dimas_starter_scene.blend"))
     bpy.context.scene.render.filepath=os.path.join(out_dir,"dimas_preview.png")
     bpy.ops.render.render(write_still=True)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir,"dimas_starter_scene.blend"))
     print("DIMAS starter scene created. See docs/BLENDER_STARTER.md for limitations.")
 
 if __name__=="__main__": main()
