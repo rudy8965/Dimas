@@ -1,0 +1,37 @@
+name: Build DIMAS Blender starter assets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "blender/**"
+      - ".github/workflows/build-blender-assets.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Generate starter scene
+        run: |
+          mkdir -p build
+          cd build
+          blender --background --python ../blender/generate_dimas_assets.py
+          ls -lah
+      - name: Upload generated Blender project
+        uses: actions/upload-artifact@v4
+        with:
+          name: dimas-blender-starter
+          path: |
+            build/*.blend
+            build/*.png
+          if-no-files-found: error
+          retention-days: 14
