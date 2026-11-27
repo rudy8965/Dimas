@@ -10,10 +10,11 @@ from mathutils import Vector
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.materials, bpy.data.actions):
-        for item in list(datablocks):
-            if item.users == 0:
-                datablocks.remove(item)
+    # Keep module-level materials alive; deleting unused datablocks here
+    # invalidates the material references created before main() runs.
+    for action in list(bpy.data.actions):
+        if action.users == 0:
+            bpy.data.actions.remove(action)
 
 def mat(name, color, roughness=0.72):
     m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.roughness=roughness
@@ -137,7 +138,8 @@ def environment():
     bpy.ops.object.camera_add(location=(7,-12,6))
     cam=bpy.context.object; cam.name="Preview_Camera"; cam.rotation_euler=(math.radians(68),0,math.radians(28))
     bpy.context.scene.camera=cam
-    bpy.context.scene.render.engine="BLENDER_EEVEE_NEXT"
+    # Blender 3.x (Ubuntu apt) uses BLENDER_EEVEE; newer builds use EEVEE_NEXT.
+    bpy.context.scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
     bpy.context.scene.render.resolution_x=1080; bpy.context.scene.render.resolution_y=1920
     bpy.context.scene.render.resolution_percentage=50
     bpy.context.scene.frame_end=48
