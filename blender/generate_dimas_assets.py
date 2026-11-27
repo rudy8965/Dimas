@@ -154,6 +154,7 @@ def main():
     environment()
     out_dir=os.path.abspath(os.getcwd())
     bpy.context.scene.render.filepath=os.path.join(out_dir,"dimas_preview.png")
+    bpy.ops.render.render(write_still=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir,"dimas_starter_scene.blend"))
     print("DIMAS starter scene created. See docs/BLENDER_STARTER.md for limitations.")
 
