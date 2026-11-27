@@ -4,7 +4,7 @@ Creates editable primitive-based characters, a simple armature, walk/run actions
 and a basic Kompleks Cendana Asri blockout scene. This is a procedural starter,
 not a finished production sculpt or mocap rig.
 """
-import bpy, math
+import bpy, math, os
 from mathutils import Vector
 
 def clear_scene():
@@ -152,8 +152,9 @@ def main():
     make_character("RENO",2.2,shirt=mat("Reno | rust",(.42,.16,.09)),pants=GREY)
     make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
     environment()
-    bpy.context.scene.render.filepath="//dimas_preview.png"
-    bpy.ops.wm.save_as_mainfile(filepath="//dimas_starter_scene.blend")
+    out_dir=os.path.abspath(os.getcwd())
+    bpy.context.scene.render.filepath=os.path.join(out_dir,"dimas_preview.png")
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir,"dimas_starter_scene.blend"))
     print("DIMAS starter scene created. See docs/BLENDER_STARTER.md for limitations.")
 
 if __name__=="__main__": main()
