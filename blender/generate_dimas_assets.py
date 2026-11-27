@@ -57,34 +57,34 @@ def limb(name, a, b, radius, material, parent=None):
 def make_character(name, x, hair=HAIR, shirt=BLACK, pants=GREY, skin=SKIN, shoes=WHITE):
     root=bpy.data.objects.new(name+"_ROOT",None); bpy.context.collection.objects.link(root); root.location.x=x
     # body proportions: stylized geometric silhouette, soft rounded edges
-    cube(name+"_torso",(x,0,2.25),(.82,.43,1.05),shirt,.14,root)
-    uv(name+"_neck",(x,0,2.83),(.16,.16,.18),skin,root)
-    uv(name+"_head",(x,0,3.23),(.43,.39,.49),skin,root)
-    uv(name+"_hair_cap",(x,0,3.56),(.46,.42,.28),hair,root)
+    cube(name+"_torso",(0,0,2.25),(.82,.43,1.05),shirt,.14,root)
+    uv(name+"_neck",(0,0,2.83),(.16,.16,.18),skin,root)
+    uv(name+"_head",(0,0,3.23),(.43,.39,.49),skin,root)
+    uv(name+"_hair_cap",(0,0,3.56),(.46,.42,.28),hair,root)
     # distinct curls as small clumps
     for i in range(9):
         ang=(i/9)*math.tau
-        uv(name+f"_curl_{i}",(x+math.cos(ang)*.31,math.sin(ang)*.28,3.68+(.035 if i%2 else 0)),(.13,.13,.14),hair,root,12,8)
+        uv(name+f"_curl_{i}",(math.cos(ang)*.31,math.sin(ang)*.28,3.68+(.035 if i%2 else 0)),(.13,.13,.14),hair,root,12,8)
     # face: eyes, brows, nose, smile
     for side in (-1,1):
-        uv(name+"_eye",(x+side*.15,-.355,3.29),(.055,.035,.07),BLACK,root,12,8)
-        cube(name+"_brow",(x+side*.15,-.37,3.40),(.14,.035,.035),hair,.015,root)
-    uv(name+"_nose",(x,-.39,3.19),(.055,.055,.075),skin,root)
+        uv(name+"_eye",(side*.15,-.355,3.29),(.055,.035,.07),BLACK,root,12,8)
+        cube(name+"_brow",(side*.15,-.37,3.40),(.14,.035,.035),hair,.015,root)
+    uv(name+"_nose",(0,-.39,3.19),(.055,.055,.075),skin,root)
     # arms
     for side in (-1,1):
-        limb(name+"_upper_arm",(x+side*.48,0,2.62),(x+side*.60,0,2.10),.13,shirt,root)
-        limb(name+"_forearm",(x+side*.60,0,2.10),(x+side*.62,-.01,1.68),.105,skin,root)
-        uv(name+"_hand",(x+side*.62,-.02,1.58),(.12,.10,.14),skin,root)
+        limb(name+"_upper_arm",(side*.48,0,2.62),(side*.60,0,2.10),.13,shirt,root)
+        limb(name+"_forearm",(side*.60,0,2.10),(side*.62,-.01,1.68),.105,skin,root)
+        uv(name+"_hand",(side*.62,-.02,1.58),(.12,.10,.14),skin,root)
     # cargo legs and shoes
     for side in (-1,1):
-        lx=x+side*.22
+        lx=side*.22
         limb(name+"_thigh",(lx,0,1.82),(lx,0,1.08),.17,pants,root)
         limb(name+"_shin",(lx,0,1.08),(lx,0,.34),.12,pants,root)
         cube(name+"_sneaker",(lx,-.12,.19),(.28,.48,.20),shoes,.055,root)
         cube(name+"_sole",(lx,-.12,.095),(.29,.49,.055),RUBBER,.02,root)
     # wristband on Dimas' left wrist
     if name=="DIMAS":
-        cube(name+"_black_wristband",(x-.64,-.015,1.72),(.22,.13,.10),RUBBER,.025,root)
+        cube(name+"_black_wristband",(-.64,-.015,1.72),(.22,.13,.10),RUBBER,.025,root)
     root["character_name"]=name
     return root
 
