@@ -20,7 +20,7 @@ Animasi 3D modern yang detail dan lembut, dengan siluet karakter sedikit geometr
 - `scripts/` — pemeriksaan dasar proyek.
 - `.github/workflows/` — validasi otomatis.
 
-## Memulai
+## Blender starter generator\n\nAda generator blockout awal di `blender/generate_dimas_assets.py`. Jalankan sesuai `docs/BLENDER_STARTER.md` menggunakan Blender. Generator ini membuat karakter primitif, rig kontrol dasar, root-motion blocking, dan street blockout; bukan model/animasi final.\n\n## Memulai
 1. Baca `docs/CHARACTER_BIBLE.md` dan `docs/WORLD_BIBLE.md`.
 2. Ikuti `docs/PRODUCTION_PIPELINE.md`.
 3. Salin template dari `episodes/EPISODE_TEMPLATE.md`.
