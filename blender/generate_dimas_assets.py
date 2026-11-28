@@ -403,9 +403,21 @@ def main():
     create_pose_action(rig,"DIMAS_JUMP_BLOCKOUT",32,.16,.32,.12)
     rig.animation_data.action=walk_action
     # Supporting cast: blockout meshes plus independent reusable rigs and idle/walk clips.
-    make_character("BIMO",-2.2,shirt=BLUE,pants=GREY)
-    make_character("RENO",2.2,shirt=mat("Reno | rust",(.42,.16,.09)),pants=GREY)
-    make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
+    # Keep non-featured cast isolated so they never leak into unrelated shots.
+    for extra_name, extra_x, extra_shirt in [
+        ("BIMO",-2.2,BLUE),
+        ("RENO",2.2,mat("Reno | rust",(.42,.16,.09))),
+        ("NISA",4.4,mat("Nisa | teal",(.08,.32,.30))),
+    ]:
+        make_character(extra_name,extra_x,shirt=extra_shirt,pants=GREY)
+        extra_collection=bpy.data.collections.new("CHARACTER_"+extra_name)
+        bpy.context.scene.collection.children.link(extra_collection)
+        for extra_object in list(bpy.data.objects):
+            if extra_object.name.startswith(extra_name+"_"):
+                for old_collection in list(extra_object.users_collection):
+                    old_collection.objects.unlink(extra_object)
+                extra_collection.objects.link(extra_object)
+        extra_collection.hide_render=True
 
     support_specs = [
         ("RAKA",7.0,mat("Raka | mustard",(.62,.39,.10)),GREY),
