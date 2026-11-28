@@ -84,13 +84,13 @@ CTA: "Kalau kamu jadi Dimas, apa yang akan kamu lakukan sebelum menuduh?"
 - Judul thumbnail terpisah: **"UANGNYA HILANG… SIAPA YANG DITUDUH?"**
 
 ## Catatan produksi dan batasan aset
-- Shot manifest saat ini hanya menggerakkan rig Dimas dengan empat aksi blockout yang tersedia.
-- Raka, Ibu Sri, dan Bu Tini hadir dalam naskah/storyboard; model, rig, lip-sync, dan animasi mereka belum tersedia dalam starter scene.
+- Shot manifest kini memanggil rig Dimas, Raka, Ibu Sri, dan Bu Tini sesuai kebutuhan tiap adegan; karakter pendukung memakai siklus idle blockout sebagai tahap blocking.
+- Raka, Ibu Sri, dan Bu Tini kini memiliki model geometri blockout, rig independen, serta aksi idle/walk dasar. Lip-sync, ekspresi wajah terkontrol, dan akting detail belum tersedia.
 - Set rumah, sekolah, dan warung masih blockout geometri, bukan set final bertekstur.
 - Jangan menandai episode final sebelum karakter pendukung, semua aksi, audio, subtitle, render penuh, dan thumbnail lolos QC.
 
 ## QC
-- [ ] Model dan rig karakter pendukung tersedia.
+- [x] Model blockout dan rig independen karakter pendukung tersedia.
 - [ ] Uang, dompet kecil, tas sekolah, buku, dan mainan dibuat sebagai properti.
 - [ ] Semua aksi sesuai narasi dan tidak berupa pose diam.
 - [ ] Dialog dan ekspresi tersinkron.
