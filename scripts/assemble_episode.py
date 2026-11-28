@@ -1,21 +1,32 @@
-"""Assemble rendered DIMAS shot PNG sequences into MP4 with subtitles/audio.
+"""Assemble a complete episode from rendered PNG sequences into an H.264 MP4.
 
-Requires FFmpeg with the subtitles (libass) filter. Render full sequences first.
+Requires FFmpeg with libass subtitles. Audio is optional; voiceover and music
+paths in the edit manifest are relative to the repository root.
 """
 import argparse
 import json
 import os
 import subprocess
+import tempfile
+from pathlib import Path
 
 
 def run(command):
-    print("+", " ".join(command))
+    print("+", " ".join(str(part) for part in command), flush=True)
     subprocess.run(command, check=True)
 
 
-def ffmpeg_escape_path(path):
-    # Escape characters interpreted by FFmpeg filter syntax.
-    return os.path.abspath(path).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+def ffmpeg_filter_path(path):
+    value = str(Path(path).resolve()).replace("\\", "\\\\")
+    return value.replace(":", "\\:").replace("'", "\\'")
+
+
+def srt_time(seconds):
+    total_ms = int(round(seconds * 1000))
+    hours, total_ms = divmod(total_ms, 3600000)
+    minutes, total_ms = divmod(total_ms, 60000)
+    whole, millis = divmod(total_ms, 1000)
+    return f"{hours:02d}:{minutes:02d}:{whole:02d},{millis:03d}"
 
 
 def main():
@@ -26,115 +37,103 @@ def main():
     parser.add_argument("--keep-temp", action="store_true")
     args = parser.parse_args()
 
-    with open(args.manifest, encoding="utf-8") as handle:
-        data = json.load(handle)
+    manifest_path = Path(args.manifest).resolve()
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
     fps = int(data.get("fps", 24))
     if fps <= 0:
         raise ValueError("fps must be positive")
-    base = os.path.dirname(os.path.abspath(args.manifest))
-    render_dir = args.render_dir or data.get("render_directory", "renders/EP001")
-    if not os.path.isabs(render_dir):
-        render_dir = os.path.abspath(os.path.join(base, "..", render_dir))
-    output = os.path.abspath(args.output)
-    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
-
-    episode_id = data["episode_id"]
-    temp_dir = os.path.join(os.path.dirname(output) or ".", "_" + episode_id + "_assembly")
-    os.makedirs(temp_dir, exist_ok=True)
-    concat_path = os.path.join(temp_dir, "frames.txt")
-    subtitle_path = os.path.join(temp_dir, episode_id + ".srt")
-
-    concat_lines = []
-    subtitle_lines = []
-    cursor = 0.0
-
-    def timestamp(seconds):
-        milliseconds = int(round(seconds * 1000))
-        hours, milliseconds = divmod(milliseconds, 3600000)
-        minutes, milliseconds = divmod(milliseconds, 60000)
-        seconds_int, milliseconds = divmod(milliseconds, 1000)
-        return "%02d:%02d:%02d,%03d" % (hours, minutes, seconds_int, milliseconds)
-
+    repo_root = manifest_path.parent.parent
+    render_value = args.render_dir or data.get("render_directory", "renders/EP001")
+    render_dir = Path(render_value)
+    if not render_dir.is_absolute():
+        render_dir = (manifest_path.parent / render_dir).resolve()
+    output = Path(args.output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
     shots = data.get("shots", [])
     if not shots:
-        raise ValueError("Manifest has no shots")
+        raise ValueError("Edit manifest has no shots")
+
+    temp_dir = Path(tempfile.mkdtemp(prefix=f"_{data.get('episode_id','episode')}_", dir=output.parent))
+    concat_path = temp_dir / "frames.txt"
+    subtitle_path = temp_dir / "subtitles.srt"
+    concat = []
+    subtitles = []
+    cursor = 0.0
 
     for shot in shots:
-        shot_dir = os.path.join(render_dir, shot["id"])
-        frame_count = max(1, int(round(float(shot["duration_seconds"]) * fps)))
-        for frame_number in range(1, frame_count + 1):
-            frame_path = os.path.join(shot_dir, "frame_%04d.png" % frame_number)
-            if not os.path.isfile(frame_path):
-                raise FileNotFoundError("Missing rendered frame: " + frame_path)
-            concat_lines.append("file '%s'" % frame_path.replace("'", "'\\''"))
-            concat_lines.append("duration %.8f" % (1.0 / fps))
-
-        start = cursor
-        end = cursor + float(shot["duration_seconds"])
-        subtitle = shot.get("subtitle", "").strip()
-        if subtitle:
-            subtitle_lines.append(
-                "%d\\n%s --> %s\\n%s\\n"
-                % (len(subtitle_lines) + 1, timestamp(start), timestamp(end), subtitle)
-            )
+        duration = float(shot["duration_seconds"])
+        if duration <= 0:
+            raise ValueError(f"Invalid duration for {shot['id']}")
+        frame_count = max(1, int(round(duration * fps)))
+        shot_dir = render_dir / shot["id"]
+        for number in range(1, frame_count + 1):
+            frame = shot_dir / f"frame_{number:04d}.png"
+            if not frame.is_file():
+                raise FileNotFoundError(f"Missing frame: {frame}")
+            safe = str(frame.resolve()).replace("'", "'\\''")
+            concat.extend([f"file '{safe}'", f"duration {1.0/fps:.10f}"])
+        start, end = cursor, cursor + duration
+        caption = str(shot.get("subtitle", "")).strip()
+        if caption:
+            subtitles.append(f"{len(subtitles)+1}\n{srt_time(start)} --> {srt_time(end)}\n{caption}\n")
         cursor = end
 
-    last_shot = shots[-1]
-    last_count = max(1, int(round(float(last_shot["duration_seconds"]) * fps)))
-    last_frame = os.path.join(render_dir, last_shot["id"], "frame_%04d.png" % last_count)
-    concat_lines.append("file '%s'" % last_frame.replace("'", "'\\''"))
+    # Concat demuxer needs the last image repeated without a duration line.
+    last = shots[-1]
+    last_count = max(1, int(round(float(last["duration_seconds"]) * fps)))
+    last_frame = (render_dir / last["id"] / f"frame_{last_count:04d}.png").resolve()
+    concat.append("file '" + str(last_frame).replace("'", "'\\''") + "'")
+    concat_path.write_text("\n".join(concat) + "\n", encoding="utf-8")
+    subtitle_path.write_text("\n".join(subtitles), encoding="utf-8")
 
-    with open(concat_path, "w", encoding="utf-8") as handle:
-        handle.write("\\n".join(concat_lines) + "\\n")
-    with open(subtitle_path, "w", encoding="utf-8") as handle:
-        handle.write("\\n".join(subtitle_lines))
-
-    command = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_path]
+    command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
+               "-f", "concat", "-safe", "0", "-i", str(concat_path)]
     audio_inputs = []
     for key in ("voiceover_file", "music_file"):
-        audio_path = data.get(key)
-        if audio_path:
-            full_path = audio_path if os.path.isabs(audio_path) else os.path.abspath(os.path.join(base, "..", audio_path))
-            if not os.path.isfile(full_path):
-                raise FileNotFoundError("Missing audio file: " + full_path)
-            command += ["-i", full_path]
-            audio_inputs.append(full_path)
+        value = data.get(key)
+        if value:
+            audio = Path(value)
+            if not audio.is_absolute():
+                audio = repo_root / audio
+            if not audio.is_file():
+                raise FileNotFoundError(f"Missing {key}: {audio}")
+            command += ["-i", str(audio)]
+            audio_inputs.append(audio)
 
     style = data.get("subtitle_style", {})
-    style_parts = [
-        "FontName=" + str(style.get("font_name", "Arial")),
-        "FontSize=" + str(style.get("font_size", 22)),
-        "MarginV=" + str(style.get("margin_v", 72)),
-        "Outline=" + str(style.get("outline", 2)),
+    margin = int(style.get("margin_v", 150 if data.get("aspect_ratio") == "9:16" else 64))
+    force_style = ",".join([
+        "FontName=" + str(style.get("font_name", "DejaVu Sans")),
+        "FontSize=" + str(style.get("font_size", 26 if data.get("aspect_ratio") == "9:16" else 32)),
+        "MarginV=" + str(margin),
+        "Outline=" + str(style.get("outline", 3)),
+        "Shadow=1",
         "Alignment=2",
-    ]
-    subtitle_filter = "subtitles=filename='%s':force_style='%s'" % (
-        ffmpeg_escape_path(subtitle_path), ",".join(style_parts)
-    )
-    command += [
-        "-vf", subtitle_filter,
-        "-r", str(fps),
-        "-c:v", "libx264",
-        "-pix_fmt", "yuv420p",
-        "-t", str(cursor),
-    ]
+    ])
+    vf = "subtitles=filename='" + ffmpeg_filter_path(subtitle_path) + "':force_style='" + force_style + "'"
+    command += ["-vf", vf, "-r", str(fps), "-t", f"{cursor:.6f}",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
 
     if len(audio_inputs) == 2:
-        command += [
-            "-filter_complex",
-            "[1:a]volume=1.0[vo];[2:a]volume=0.18[mu];[vo][mu]amix=inputs=2:duration=longest:dropout_transition=2[aout]",
-            "-map", "0:v", "-map", "[aout]", "-c:a", "aac",
-        ]
+        command += ["-filter_complex",
+                    "[1:a]volume=1.0[voice];[2:a]volume=0.16[music];"
+                    "[voice][music]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                    "-map", "0:v:0", "-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
     elif len(audio_inputs) == 1:
-        command += ["-map", "0:v", "-map", "1:a", "-c:a", "aac"]
+        command += ["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "192k"]
     else:
-        command += ["-an"]
-
-    command += [output]
-    run(command)
+        command += ["-map", "0:v:0", "-an"]
+    command.append(str(output))
+    try:
+        run(command)
+    finally:
+        if args.keep_temp:
+            print("Temporary assembly files:", temp_dir)
+        else:
+            import shutil
+            shutil.rmtree(temp_dir, ignore_errors=True)
     print("MP4:", output)
-    print("SRT:", subtitle_path)
-    print("Temporary assembly files retained at:", temp_dir)
 
 
 if __name__ == "__main__":
