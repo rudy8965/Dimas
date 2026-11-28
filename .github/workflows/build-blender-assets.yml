@@ -25,6 +25,7 @@ jobs:
           mkdir -p build
           cd build
           xvfb-run -a blender --background --python ../blender/generate_dimas_assets.py
+          blender --background dimas_starter_scene.blend --python ../blender/validate_generated_scene.py
           ls -lah
       - name: Upload generated Blender project
         uses: actions/upload-artifact@v4
