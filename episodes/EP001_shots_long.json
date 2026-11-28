@@ -1,0 +1,107 @@
+{
+  "episode_id": "EP001_LONG",
+  "title": "Pagi yang Hampir Terlambat",
+  "fps": 24,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "shots": [
+    {
+      "id": "ep001_sh010",
+      "duration_seconds": 3,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_kitchen",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Dimas terbangun dan tersadar waktu sudah mepet.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 50
+      }
+    },
+    {
+      "id": "ep001_sh020",
+      "duration_seconds": 3,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_kitchen",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_RUN_BLOCKOUT",
+      "description": "Dimas bergegas mengambil tas dan berlari keluar.",
+      "camera": {
+        "location": [
+          5,
+          -9,
+          3.2
+        ],
+        "rotation_euler_degrees": [
+          76,
+          0,
+          28
+        ],
+        "lens": 42
+      }
+    },
+    {
+      "id": "ep001_sh030",
+      "duration_seconds": 2.5,
+      "aspect_ratio": "16:9",
+      "location": "kompleks_main_street",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_WALK_BLOCKOUT",
+      "description": "Dimas berlari kecil menyusuri jalan kompleks.",
+      "camera": {
+        "location": [
+          7,
+          -11,
+          4.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          28
+        ],
+        "lens": 45
+      }
+    },
+    {
+      "id": "ep001_sh040",
+      "duration_seconds": 2.5,
+      "aspect_ratio": "16:9",
+      "location": "kompleks_main_street",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_JUMP_BLOCKOUT",
+      "description": "Dimas melompat menghindari genangan air.",
+      "camera": {
+        "location": [
+          7,
+          -12,
+          5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          28
+        ],
+        "lens": 45
+      }
+    }
+  ]
+}
