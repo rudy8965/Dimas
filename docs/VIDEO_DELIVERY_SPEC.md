@@ -1,21 +1,22 @@
 # Video Delivery Specification
 
-## YouTube Shorts
-- Canvas: 1080 × 1920, 9:16, 24 or 30 fps.
-- Keep faces, action, title, and subtitles away from platform UI edges.
-- Subtitle: high contrast, max 2 lines, readable on phone, never cover hands/props that explain the action.
-- Opening: establish hook visually within first seconds.
+## Output
+- Shorts: 1080 × 1920 (9:16), H.264 MP4, 24 fps.
+- Long-form: 1920 × 1080 (16:9), H.264 MP4, 24 fps.
+- Subtitles are embedded and also written as SRT during assembly.
+- Thumbnail: 1280 × 720 PNG, generated from the first rendered frame.
 
-## Long-form
-- Canvas: 1920 × 1080, 16:9, 24 fps target.
-- Compose with room for camera movement and dialogue coverage.
-- Titles and subtitles remain within a conservative 5% inner margin.
-- Thumbnail: separate 1280 × 720 image, one clear focal subject, expressive emotion, short readable wording.
+## Automated production
+GitHub Actions workflow **Render DIMAS episode video** accepts EP001/EP002 and Shorts/long-form. It builds the Blender scene, validates the shot manifest, renders every frame, checks frame count/resolution/blank frames, generates a provisional Indonesian narration track, assembles MP4 with subtitles, and creates a thumbnail. The result is uploaded as an artifact.
 
-## Quality gates
-1. Narrative and visuals match shot by shot.
-2. Character identity and outfit are consistent.
-3. Lip sync is checked for dialogue close-ups.
-4. Sound effects have visible or narrative motivation.
-5. No clipped subtitles, titles, or important action.
-6. Export is watched end-to-end before upload.
+## Narration
+The workflow currently uses the system eSpeak Indonesian voice to create a **synthetic guide narration** from each shot's subtitle. It is a temporary production aid, not human voice acting. Review pronunciation, timing, emotion, and character distinction before publication. Replace the WAV with a recorded or professionally generated voiceover when available. No background music or sound effects are automatically included.
+
+## Acceptance checklist
+- [ ] All expected frames exist and pass automated blank-frame and resolution checks.
+- [ ] Character identity, wardrobe, props, and locations remain continuous.
+- [ ] Camera framing and character motion match the narration.
+- [ ] Subtitle text, spelling, timing, and safe areas are reviewed.
+- [ ] Narration pronunciation and timing are reviewed.
+- [ ] Music and sound effects are licensed and mixed appropriately.
+- [ ] MP4 and thumbnail are watched/viewed before upload.
