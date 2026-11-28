@@ -34,11 +34,14 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--render-dir", default=None)
+    parser.add_argument("--voiceover-file", default=None)
     parser.add_argument("--keep-temp", action="store_true")
     args = parser.parse_args()
 
     manifest_path = Path(args.manifest).resolve()
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if args.voiceover_file:
+        data["voiceover_file"] = args.voiceover_file
     fps = int(data.get("fps", 24))
     if fps <= 0:
         raise ValueError("fps must be positive")
