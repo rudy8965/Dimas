@@ -1,1 +1,1 @@
-Render all four current episode deliverables: EP001 Shorts, EP001 long-form, EP002 Shorts, EP002 long-form.
+Production pipeline update: include original procedural underscore and episode-specific generated sound effects in addition to Indonesian guide narration. Render EP001 Shorts, EP001 long-form, EP002 Shorts, EP002 long-form.
