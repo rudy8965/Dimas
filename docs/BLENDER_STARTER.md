@@ -8,13 +8,13 @@
 blender --background --python blender/generate_dimas_assets.py
 ```
 
-The script creates `dimas_starter_scene.blend` and a preview render in the current working directory. It builds stylized primitive-based Dimas, Bimo, Reno, Nisa, a neighborhood street blockout, camera, lighting, and a starter Dimas armature. Dimas' body-part meshes receive rigid vertex-group weights and armature modifiers, and the walk-blocking action includes alternating thigh and arm poses plus root motion.
+The script creates `dimas_starter_scene.blend` and a preview render in the current working directory. It builds stylized primitive-based Dimas, Bimo, Reno, Nisa, a neighborhood street blockout, camera, lighting, and a starter Dimas armature. Dimas' body-part meshes receive rigid vertex-group weights and armature modifiers, and a reusable action library: walk (with root motion), run, idle-breathing, and jump blocking clips. The walk clip is active by default; the other clips are stored as named Blender actions for selection in the Action Editor.
 
 ## Important limitations
 This is an early procedural blockout, not a finished production character pack:
 - Body parts are rigid-weighted to bones; smooth deformation, weight painting, corrective shapes, and polished joint topology are not included.
 - Facial controls, detailed hands, clothing simulation, detailed textures, groomed hair, and production-ready deformation are not included.
-- The walk action is a simple blocking cycle, not a polished or physically validated walk.
+- Walk, run, idle, and jump are early blocking clips; they are not polished, foot-locked, or physically validated animation cycles.
 - Supporting characters are placeholders and need individual approved model sheets and rigs.
 - Environment is a layout blockout, not a finished detailed set.
 
