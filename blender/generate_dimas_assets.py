@@ -415,6 +415,13 @@ def main():
     for character_name, x_pos, shirt_mat, pants_mat in support_specs:
         character_root=make_character(character_name,x_pos,shirt=shirt_mat,pants=pants_mat)
         character_rig=add_basic_armature(character_root)
+        character_collection=bpy.data.collections.new("CHARACTER_"+character_name)
+        bpy.context.scene.collection.children.link(character_collection)
+        for character_object in list(bpy.data.objects):
+            if character_object.name.startswith(character_name+"_"):
+                for old_collection in list(character_object.users_collection):
+                    old_collection.objects.unlink(character_object)
+                character_collection.objects.link(character_object)
         create_pose_action(character_rig,character_name+"_IDLE_BREATHING",48,.025,.025,.035)
         create_pose_action(character_rig,character_name+"_WALK_BLOCKOUT",48,.42,.06,.32)
         character_rig.animation_data.action=bpy.data.actions[character_name+"_IDLE_BREATHING"]
