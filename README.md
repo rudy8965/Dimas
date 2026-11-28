@@ -3,6 +3,21 @@
 Serial animasi 3D slice-of-life tentang remaja Indonesia dan kehidupan warga Kompleks Cendana Asri.
 
 ## Produksi otomatis
+
+### Jalankan lokal dengan satu perintah
+Pasang Blender, FFmpeg, eSpeak/eSpeak-NG, Python 3.10+, dan dependensi Python:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/run_production.py --episode EP001 --format shorts
+python scripts/run_production.py --episode EP001 --format long
+python scripts/run_production.py --episode EP002 --format shorts
+python scripts/run_production.py --episode EP002 --format long
+```
+
+Hasil berada di folder `build/`.
+
+### Jalankan melalui GitHub Actions
 1. Buka [Render all DIMAS episode formats](https://github.com/rudy8965/Dimas/actions/workflows/render-all-episodes.yml).
 2. Tekan **Run workflow** (atau workflow berjalan saat file trigger produksi diperbarui).
 3. Sistem merender EP001 dan EP002 dalam format Shorts dan long-form.
