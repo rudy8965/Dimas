@@ -73,9 +73,13 @@ jobs:
         run: |
           python scripts/generate_voiceover.py --manifest "${{ steps.select.outputs.edit }}" --output "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_voiceover.wav"
 
+      - name: Generate original music and story SFX
+        run: |
+          python scripts/generate_audio_assets.py --manifest "${{ steps.select.outputs.edit }}" --music "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_music.wav" --sfx "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_sfx.wav"
+
       - name: Assemble MP4 and subtitles
         run: |
-          python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --voiceover-file "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_voiceover.wav" --output "${{ steps.select.outputs.output }}"
+          python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --voiceover-file "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_voiceover.wav" --music-file "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_music.wav" --sfx-file "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_sfx.wav" --output "${{ steps.select.outputs.output }}"
 
       - name: Generate YouTube thumbnail
         shell: bash
@@ -92,6 +96,8 @@ jobs:
             build/*.mp4
             build/*thumbnail.png
             build/*voiceover.wav
+            build/*music.wav
+            build/*sfx.wav
             build/dimas_starter_scene.blend
           if-no-files-found: error
           retention-days: 14
