@@ -22,7 +22,7 @@
         "dimas",
         "raka"
       ],
-      "action": "DIMAS_IDLE_BREATHING",
+      "action": "DIMAS_SEARCH_BLOCKOUT",
       "description": "Dimas membuka dompet kecil dan sadar uang jajannya tidak ada.",
       "camera": {
         "location": [
@@ -53,7 +53,7 @@
         "raka",
         "ibu_sri"
       ],
-      "action": "DIMAS_RUN_BLOCKOUT",
+      "action": "DIMAS_SEARCH_BLOCKOUT",
       "description": "Dimas mencari uang di sekitar sofa dan meja.",
       "camera": {
         "location": [
@@ -73,7 +73,11 @@
         "EP002_SchoolBag_Main",
         "EP002_SchoolBag_FrontPocket",
         "EP002_SchoolBag_TopFlap"
-      ]
+      ],
+      "character_actions": {
+        "raka": "RAKA_REACT_BLOCKOUT",
+        "ibu_sri": "IBU_SRI_TALK_BLOCKOUT"
+      }
     },
     {
       "id": "ep002_sh030",
@@ -99,7 +103,10 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_03_WARUNG_BU_TINI"
+      "environment_collection": "SET_03_WARUNG_BU_TINI",
+      "character_actions": {
+        "bu_tini": "BU_TINI_TALK_BLOCKOUT"
+      }
     },
     {
       "id": "ep002_sh040",
@@ -142,7 +149,7 @@
         "dimas",
         "raka"
       ],
-      "action": "DIMAS_WALK_BLOCKOUT",
+      "action": "DIMAS_APOLOGIZE_BLOCKOUT",
       "description": "Dimas pulang dan meminta maaf kepada Raka.",
       "camera": {
         "location": [
