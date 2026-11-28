@@ -4,8 +4,8 @@ Episode manifests are JSON files stored in `episodes/`. Each shot defines the vi
 
 ## Required episode fields
 - `episode_id`, `title`, `fps`, `resolution`, `shots`.
-- Each shot: `id`, `duration_seconds`, `aspect_ratio`, `location`, `characters`, `action`, `description`, `camera`, `frame_start`.
-- `camera`: `location` `[x,y,z]`, `rotation_euler_degrees` `[x,y,z]`, and `lens`.
+- Each shot: `id`, `duration_seconds`, `aspect_ratio`, `location`, `characters`, `action`, `description`, `camera`.
+- `camera`: `location` `[x,y,z]`, `rotation_euler_degrees` `[x,y,z]`, and `lens`. Shot frame count is calculated from `duration_seconds × fps`; action clips are looped to fill the shot duration.
 
 ## Supported action names
 - `DIMAS_IDLE_BREATHING`
