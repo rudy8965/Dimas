@@ -66,7 +66,7 @@ if rig is not None:
             if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
                 errors.append("%s has no Dimas armature modifier" % obj.name)
 
-supporting_characters = ("RAKA", "IBU_SRI", "BU_TINI")
+supporting_characters = ("RAKA", "IBU_SRI", "BU_TINI", "BUDI", "DINA", "PAK_JOKO")
 support_actions = []
 for character_name in supporting_characters:
     character_root = bpy.data.objects.get(character_name + "_ROOT")
@@ -133,6 +133,9 @@ else:
         "EP002_SchoolBag_Main", "EP002_SchoolBag_FrontPocket",
         "EP002_Wallet_Body", "EP002_Banknote_00",
         "EP002_SchoolBook_00", "EP002_SmallToy_Ball",
+        "EP001_Phone_Body", "EP001_Phone_Screen", "EP001_Sock_Left",
+        "EP001_Sock_Right", "EP001_Folded_Uniform", "EP001_Bread",
+        "EP001_Water_Bottle", "EP001_School_Bag",
     }
     missing_props = required_props - {obj.name for obj in props_collection.objects}
     if missing_props:
