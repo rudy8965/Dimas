@@ -11,6 +11,14 @@ import os
 import sys
 import argparse
 
+ENVIRONMENT_OFFSETS = {
+    "SET_01_DIMAS_HOUSE_INTERIOR": 30,
+    "SET_02_SMA_CENDANA_ASRI": 60,
+    "SET_03_WARUNG_BU_TINI": 90,
+    "SET_04_POS_RONDA": 120,
+    "SET_05_TAMAN_KOMPLEKS": 150,
+}
+
 SUPPORTED_ACTIONS = {
     "DIMAS_IDLE_BREATHING",
     "DIMAS_WALK_BLOCKOUT",
@@ -66,6 +74,9 @@ def validate_shots(data):
             fail("Shot %s references a character not rigged in this starter: %s" % (shot["id"], shot["characters"]))
         if shot["action"] not in SUPPORTED_ACTIONS or shot["action"] not in actions:
             fail("Shot %s references unavailable action %s." % (shot["id"], shot["action"]))
+        environment = shot.get("environment_collection")
+        if environment is not None and environment not in ENVIRONMENT_OFFSETS:
+            fail("Shot %s references unknown environment collection %s." % (shot["id"], environment))
         camera = shot["camera"]
         for key in ("location", "rotation_euler_degrees", "lens"):
             if key not in camera:
@@ -87,7 +98,16 @@ def configure_shot(scene, rig, shot, fps, output_dir, render, preview_only=False
         camera_data = bpy.data.cameras.new("Shot_Camera_Data")
         camera = bpy.data.objects.new("Shot_Camera", camera_data)
         scene.collection.objects.link(camera)
-    camera.location = shot["camera"]["location"]
+    environment = shot.get("environment_collection")
+    offset = ENVIRONMENT_OFFSETS.get(environment, 0)
+    # Keep one set visible per shot; character and camera remain in the scene root.
+    for collection_name in ENVIRONMENT_OFFSETS:
+        collection = bpy.data.collections.get(collection_name)
+        if collection is not None:
+            collection.hide_render = (collection_name != environment)
+            collection.hide_viewport = (collection_name != environment)
+    rig.location.x = offset
+    camera.location = (shot["camera"]["location"][0] + offset, shot["camera"]["location"][1], shot["camera"]["location"][2])
     camera.rotation_euler = tuple(math.radians(v) for v in shot["camera"]["rotation_euler_degrees"])
     camera.data.lens = shot["camera"]["lens"]
     scene.camera = camera
