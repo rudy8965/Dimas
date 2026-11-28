@@ -54,3 +54,7 @@ Render one format at a time using its matching shot manifest, then run `scripts/
 ## Episode 02 — Uang Jajan yang Hilang
 
 Paket produksi awal Episode 02 tersedia dalam `episodes/EP002_Uang_Jajan_yang_Hilang.md`, manifest shot vertikal dan widescreen (`EP002_shots*.json`), serta manifest subtitle/edit (`EP002_edit*.json`). Manifest ini dapat divalidasi dan dipakai untuk render preview menggunakan pipeline Blender yang sama seperti EP001. Statusnya script/storyboard + blockout. Raka, Ibu Sri, dan Bu Tini kini memiliki rig independen dan aksi idle/walk dasar; properti khusus EP002 juga tersedia sebagai blockout. Belum ada facial rig/lip-sync atau MP4 final.
+
+## One-click episode production
+
+GitHub Actions includes the **Render DIMAS episode video** workflow. Run it manually, choose EP001 or EP002 and Shorts or long-form. It builds the Blender scene, renders every shot, assembles MP4 with subtitles, generates a 1280×720 thumbnail, and uploads a review package. Audio is optional and must be supplied as licensed files in the edit manifest; no voiceover is generated automatically. The current 3D models and motion are blockout quality, so review the artifact before publishing.
