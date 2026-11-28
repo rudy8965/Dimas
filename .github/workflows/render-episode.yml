@@ -32,7 +32,7 @@ jobs:
       - name: Install Blender, FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core
+          sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core espeak
           python -m pip install --upgrade pip pillow
 
       - name: Select episode manifests
@@ -69,9 +69,13 @@ jobs:
         run: |
           python scripts/check_render_frames.py --manifest "${{ steps.select.outputs.shots }}" --render-dir "${{ steps.select.outputs.render_dir }}"
 
+      - name: Generate provisional Indonesian narration
+        run: |
+          python scripts/generate_voiceover.py --manifest "${{ steps.select.outputs.edit }}" --output "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_voiceover.wav"
+
       - name: Assemble MP4 and subtitles
         run: |
-          python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --output "${{ steps.select.outputs.output }}"
+          python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --voiceover-file "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_voiceover.wav" --output "${{ steps.select.outputs.output }}"
 
       - name: Generate YouTube thumbnail
         shell: bash
@@ -87,6 +91,7 @@ jobs:
           path: |
             build/*.mp4
             build/*thumbnail.png
+            build/*voiceover.wav
             build/dimas_starter_scene.blend
           if-no-files-found: error
           retention-days: 14
