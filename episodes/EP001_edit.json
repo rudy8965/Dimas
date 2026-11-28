@@ -4,13 +4,34 @@
   "fps": 24,
   "aspect_ratio": "9:16",
   "render_directory": "renders/EP001",
-  "subtitle_style": {"font_name": "Arial", "font_size": 22, "margin_v": 72, "outline": 2},
+  "subtitle_style": {
+    "font_name": "DejaVu Sans",
+    "font_size": 42,
+    "margin_v": 220,
+    "outline": 3
+  },
   "voiceover_file": null,
   "music_file": null,
   "shots": [
-    {"id": "ep001_sh010", "duration_seconds": 3, "subtitle": "Pagi itu, Dimas hampir terlambat lagi."},
-    {"id": "ep001_sh020", "duration_seconds": 3, "subtitle": "Ia buru-buru mengambil tas dan berlari keluar rumah."},
-    {"id": "ep001_sh030", "duration_seconds": 2.5, "subtitle": "Jalan kompleks masih ramai oleh warga yang memulai aktivitas."},
-    {"id": "ep001_sh040", "duration_seconds": 2.5, "subtitle": "Satu genangan air membuat paginya jadi sedikit lebih heboh."}
+    {
+      "id": "ep001_sh010",
+      "duration_seconds": 3,
+      "subtitle": "Pagi itu, Dimas hampir terlambat lagi."
+    },
+    {
+      "id": "ep001_sh020",
+      "duration_seconds": 3,
+      "subtitle": "Ia buru-buru mengambil tas dan berlari keluar rumah."
+    },
+    {
+      "id": "ep001_sh030",
+      "duration_seconds": 2.5,
+      "subtitle": "Jalan kompleks masih ramai oleh warga yang memulai aktivitas."
+    },
+    {
+      "id": "ep001_sh040",
+      "duration_seconds": 2.5,
+      "subtitle": "Satu genangan air membuat paginya jadi sedikit lebih heboh."
+    }
   ]
 }
