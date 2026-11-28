@@ -368,6 +368,30 @@ def create_environment_sets():
     build_collection("SET_05_TAMAN_KOMPLEKS",taman)
 
 
+
+def create_ep002_props():
+    """Create reusable, clearly named blockout props for Episode 02."""
+    collection=bpy.data.collections.new("PROPS_EP002_UANG_JAJAN")
+    bpy.context.scene.collection.children.link(collection)
+    before=set(bpy.data.objects)
+    # Props are staged beside the house set; shot staging can move them later.
+    x=30
+    cube("EP002_SchoolBag_Main",(x+1.8,-1.0,0.72),(0.72,.38,.95),BLUE,.16)
+    cube("EP002_SchoolBag_FrontPocket",(x+1.8,-1.23,.48),(.52,.12,.34),BLACK,.08)
+    cube("EP002_SchoolBag_TopFlap",(x+1.8,-1.0,1.20),(.76,.42,.12),BLUE,.05)
+    cube("EP002_Wallet_Body",(x-.8,-1.0,.18),(.34,.24,.07),BLACK,.035)
+    cube("EP002_Wallet_Fold",(x-.8,-1.0,.22),(.32,.23,.025),GREY,.01)
+    for i in range(3):
+        cube("EP002_Banknote_%02d"%i,(x-.25+i*.12,-1.0,.16+i*.008),(.42,.20,.012),GREEN,.006)
+    for i in range(3):
+        cube("EP002_SchoolBook_%02d"%i,(x+2.8+i*.10,1.0,.18+i*.10),(.62,.82,.12),[BLUE,GREEN,YELLOW][i],.025)
+    uv("EP002_SmallToy_Ball",(x+3.6,-1.2,.18),(.18,.18,.18),YELLOW,None,16,10)
+    for obj in set(bpy.data.objects)-before:
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        collection.objects.link(obj)
+
+
 def main():
     clear_scene()
     dimas=make_character("DIMAS",0)
@@ -384,6 +408,7 @@ def main():
     make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
     environment()
     create_environment_sets()
+    create_ep002_props()
     out_dir=os.path.abspath(os.getcwd())
     # Save the editable scene before preview rendering so the main asset survives
     # even if a headless renderer fails on a runner.
