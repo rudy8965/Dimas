@@ -43,4 +43,8 @@ Contoh shot data untuk episode pertama ada di `episodes/EP001_shots.json`. Blend
 
 ## MP4 assembly and subtitles
 
-After full shot renders are available, configure `episodes/EP001_edit.json` and use `scripts/assemble_episode.py` with FFmpeg to assemble the PNG sequences into MP4 and create subtitles. See `docs/SHOT_DATA_SCHEMA.md` for the commands and current limitations.
+Episode 001 has separate, consistent framing manifests for each delivery format:
+- Shorts 9:16: `episodes/EP001_shots.json` + `episodes/EP001_edit.json` (renders to `renders/EP001`).
+- Long-form 16:9: `episodes/EP001_shots_long.json` + `episodes/EP001_edit_long.json` (renders to `renders/EP001_LONG`).
+
+Render one format at a time using its matching shot manifest, then run `scripts/assemble_episode.py` with the matching edit manifest and FFmpeg. Keeping separate render folders prevents one format from overwriting the other. The starter workflow currently renders quick first-frame previews; full PNG sequences and final MP4 still require the full render and assembly commands. See `docs/SHOT_DATA_SCHEMA.md` for commands and limitations.
