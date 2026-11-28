@@ -89,23 +89,61 @@ def make_character(name, x, hair=HAIR, shirt=BLACK, pants=GREY, skin=SKIN, shoes
     return root
 
 def add_basic_armature(root):
-    # Simple central control skeleton; meshes remain editable starter parts.
+    """Create a deform rig and bind each geometric body part to its matching bone."""
     arm_data=bpy.data.armatures.new(root.name+"_RIG_DATA")
     rig=bpy.data.objects.new(root.name+"_RIG",arm_data); bpy.context.collection.objects.link(rig)
-    rig.location=root.location.copy()
+    rig.parent=root
+    rig.location=(0,0,0); rig.rotation_euler=(0,0,0); rig.scale=(1,1,1)
     bpy.context.view_layer.objects.active=rig; rig.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
-    bones=[("root",(0,0,0),(0,0,.5),None),("spine",(0,0,.5),(0,0,2.7),"root"),
-           ("head",(0,0,2.7),(0,0,3.6),"spine"),
-           ("upper_arm.L",(-.4,0,2.6),(-.6,0,2.1),"spine"),
-           ("upper_arm.R",(.4,0,2.6),(.6,0,2.1),"spine"),
-           ("thigh.L",(-.22,0,1.9),(-.22,0,1.05),"root"),
-           ("thigh.R",(.22,0,1.9),(.22,0,1.05),"root")]
+    bones=[
+        ("root",(0,0,0),(0,0,.5),None),
+        ("spine",(0,0,.5),(0,0,2.7),"root"),
+        ("head",(0,0,2.7),(0,0,3.7),"spine"),
+        ("upper_arm.L",(-.4,0,2.6),(-.6,0,2.1),"spine"),
+        ("forearm.L",(-.6,0,2.1),(-.62,0,1.65),"upper_arm.L"),
+        ("upper_arm.R",(.4,0,2.6),(.6,0,2.1),"spine"),
+        ("forearm.R",(.6,0,2.1),(.62,0,1.65),"upper_arm.R"),
+        ("thigh.L",(-.22,0,1.9),(-.22,0,1.08),"root"),
+        ("shin.L",(-.22,0,1.08),(-.22,0,.34),"thigh.L"),
+        ("foot.L",(-.22,0,.34),(-.22,-.35,.16),"shin.L"),
+        ("thigh.R",(.22,0,1.9),(.22,0,1.08),"root"),
+        ("shin.R",(.22,0,1.08),(.22,0,.34),"thigh.R"),
+        ("foot.R",(.22,0,.34),(.22,-.35,.16),"shin.R")]
     for name,head,tail,parent in bones:
         b=arm_data.edit_bones.new(name); b.head=head; b.tail=tail
         if parent: b.parent=arm_data.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT"); rig.select_set(False)
-    rig["note"]="Starter control skeleton. Bind/weight-paint mesh parts for production use."
+
+    # Rigid weights keep the stylized blockout parts attached to the correct bones.
+    for obj in list(root.children):
+        if obj.type != "MESH":
+            continue
+        n=obj.name.lower()
+        side="L" if ("_l" in n or "left" in n or "wristband" in n and "dimas" in n) else "R"
+        if "_torso" in n or "_neck" in n:
+            bone="spine"
+        elif any(k in n for k in ("_head","_hair","_curl","_eye","_brow","_nose")):
+            bone="head"
+        elif "_upper_arm" in n:
+            bone="upper_arm."+side
+        elif any(k in n for k in ("_forearm","_hand","wristband")):
+            bone="forearm."+side
+        elif "_thigh" in n:
+            bone="thigh."+side
+        elif "_shin" in n:
+            bone="shin."+side
+        elif any(k in n for k in ("_sneaker","_sole")):
+            bone="foot."+side
+        else:
+            continue
+        group=obj.vertex_groups.new(name=bone)
+        if len(obj.data.vertices):
+            group.add(list(range(len(obj.data.vertices))),1.0,"REPLACE")
+        mod=obj.modifiers.new("Character deformation rig","ARMATURE")
+        mod.object=rig
+        mod.use_vertex_groups=True
+    rig["note"]="Rigid-weighted starter rig. Body parts are bound to named bones; refine weights and facial controls for production."
     return rig
 
 def animate_root(rig, action_name, distance, frames, bounce):
