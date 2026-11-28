@@ -82,9 +82,13 @@ jobs:
         run: |
           python scripts/generate_voiceover.py --manifest "${{ matrix.edit }}" --output "build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav"
 
-      - name: Assemble MP4 and subtitles
+      - name: Generate original music and story SFX
         run: |
-          python scripts/assemble_episode.py --manifest "${{ matrix.edit }}" --render-dir "$GITHUB_WORKSPACE/${{ matrix.render_dir }}" --voiceover-file "$GITHUB_WORKSPACE/build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav" --output "${{ matrix.output }}"
+          python scripts/generate_audio_assets.py --manifest "${{ matrix.edit }}" --music "build/${{ matrix.episode }}${{ matrix.suffix }}_music.wav" --sfx "build/${{ matrix.episode }}${{ matrix.suffix }}_sfx.wav"
+
+      - name: Assemble MP4, subtitles, narration, music and SFX
+        run: |
+          python scripts/assemble_episode.py --manifest "${{ matrix.edit }}" --render-dir "$GITHUB_WORKSPACE/${{ matrix.render_dir }}" --voiceover-file "$GITHUB_WORKSPACE/build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav" --music-file "$GITHUB_WORKSPACE/build/${{ matrix.episode }}${{ matrix.suffix }}_music.wav" --sfx-file "$GITHUB_WORKSPACE/build/${{ matrix.episode }}${{ matrix.suffix }}_sfx.wav" --output "${{ matrix.output }}"
 
       - name: Generate thumbnail
         shell: bash
@@ -101,6 +105,8 @@ jobs:
             ${{ matrix.output }}
             build/${{ matrix.episode }}${{ matrix.suffix }}_thumbnail.png
             build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav
+            build/${{ matrix.episode }}${{ matrix.suffix }}_music.wav
+            build/${{ matrix.episode }}${{ matrix.suffix }}_sfx.wav
             build/dimas_starter_scene.blend
           if-no-files-found: error
           retention-days: 14
