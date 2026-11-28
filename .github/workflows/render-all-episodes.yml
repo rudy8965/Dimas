@@ -1,0 +1,106 @@
+name: Render all DIMAS episode formats
+
+on:
+  push:
+    paths:
+      - "production/RENDER_ALL_EPISODES.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dimas-full-production-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: ${{ matrix.episode }} ${{ matrix.format }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - episode: EP001
+            format: shorts
+            suffix: ""
+            shots: episodes/EP001_shots.json
+            edit: episodes/EP001_edit.json
+            render_dir: build/renders/EP001
+            output: build/EP001.mp4
+          - episode: EP001
+            format: long
+            suffix: "_long"
+            shots: episodes/EP001_shots_long.json
+            edit: episodes/EP001_edit_long.json
+            render_dir: build/renders/EP001_long
+            output: build/EP001_long.mp4
+          - episode: EP002
+            format: shorts
+            suffix: ""
+            shots: episodes/EP002_shots.json
+            edit: episodes/EP002_edit.json
+            render_dir: build/renders/EP002
+            output: build/EP002.mp4
+          - episode: EP002
+            format: long
+            suffix: "_long"
+            shots: episodes/EP002_shots_long.json
+            edit: episodes/EP002_edit_long.json
+            render_dir: build/renders/EP002_long
+            output: build/EP002_long.mp4
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install production tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core espeak
+          python -m pip install --upgrade pip pillow
+
+      - name: Generate Blender scene
+        run: |
+          mkdir -p build
+          cd build
+          xvfb-run -a blender --background --python ../blender/generate_dimas_assets.py
+          blender --background dimas_starter_scene.blend --python ../blender/validate_generated_scene.py
+
+      - name: Validate selected manifest
+        run: |
+          blender --background build/dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest "${{ matrix.shots }}" --validate-only
+
+      - name: Render complete episode
+        run: |
+          xvfb-run -a blender --background build/dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest "${{ matrix.shots }}" --output "${{ matrix.render_dir }}" --render
+
+      - name: Verify every rendered frame
+        run: |
+          python scripts/check_render_frames.py --manifest "${{ matrix.shots }}" --render-dir "${{ matrix.render_dir }}"
+
+      - name: Generate Indonesian guide narration
+        run: |
+          python scripts/generate_voiceover.py --manifest "${{ matrix.edit }}" --output "build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav"
+
+      - name: Assemble MP4 and subtitles
+        run: |
+          python scripts/assemble_episode.py --manifest "${{ matrix.edit }}" --render-dir "$GITHUB_WORKSPACE/${{ matrix.render_dir }}" --voiceover-file "$GITHUB_WORKSPACE/build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav" --output "${{ matrix.output }}"
+
+      - name: Generate thumbnail
+        shell: bash
+        run: |
+          FIRST_SHOT=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["shots"][0]["id"])' "${{ matrix.shots }}")
+          TITLE=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["title"])' "${{ matrix.shots }}")
+          python scripts/create_thumbnail.py --image "${{ matrix.render_dir }}/$FIRST_SHOT/frame_0001.png" --output "build/${{ matrix.episode }}${{ matrix.suffix }}_thumbnail.png" --title "$TITLE"
+
+      - name: Upload complete review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.episode }}-${{ matrix.format }}-ready-to-review
+          path: |
+            ${{ matrix.output }}
+            build/${{ matrix.episode }}${{ matrix.suffix }}_thumbnail.png
+            build/${{ matrix.episode }}${{ matrix.suffix }}_voiceover.wav
+            build/dimas_starter_scene.blend
+          if-no-files-found: error
+          retention-days: 14
