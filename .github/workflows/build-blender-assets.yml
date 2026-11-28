@@ -41,6 +41,6 @@ jobs:
           path: |
             build/*.blend
             build/*.png
-            build/shot_previews/**/*.png
+            build/shot_previews/**/*.png\n            build/ep002_shot_previews/**/*.png
           if-no-files-found: error
           retention-days: 14
