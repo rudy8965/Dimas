@@ -10,6 +10,7 @@ import math
 import os
 import sys
 import argparse
+from mathutils import Vector
 
 ENVIRONMENT_OFFSETS = {
     "SET_01_DIMAS_HOUSE_INTERIOR": 30,
@@ -184,7 +185,11 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
         frame_count = max(1, int(round(shot["duration_seconds"] * fps)))
         strip.repeat = max(1.0, frame_count / action_length)
     camera.location = (shot["camera"]["location"][0] + offset, shot["camera"]["location"][1], shot["camera"]["location"][2])
-    camera.rotation_euler = tuple(math.radians(v) for v in shot["camera"]["rotation_euler_degrees"])
+    # Aim the camera at the active set's story center instead of relying on
+    # brittle hand-entered Euler angles. target coordinates are set-local.
+    target_local = shot["camera"].get("target", [0.0, 0.0, 1.6])
+    target_world = Vector((float(target_local[0]) + offset, float(target_local[1]), float(target_local[2])))
+    camera.rotation_euler = (target_world - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.lens = shot["camera"]["lens"]
     scene.camera = camera
     frame_count = max(1, int(round(shot["duration_seconds"] * fps)))
