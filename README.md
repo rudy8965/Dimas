@@ -40,3 +40,7 @@ Lihat [status aset](assets/ASSET_STATUS.md) sebelum menganggap suatu aset telah 
 ## Shot manifest dan rendering
 
 Contoh shot data untuk episode pertama ada di `episodes/EP001_shots.json`. Blender helper `blender/assemble_shots.py` memvalidasi manifest terhadap rig dan action yang tersedia, lalu dapat merender PNG sequence per shot. GitHub Actions menjalankan validasi manifest setelah scene berhasil dibuat. Perintah manual dan batasan pipeline ada di `docs/SHOT_DATA_SCHEMA.md`.
+
+## MP4 assembly and subtitles
+
+After full shot renders are available, configure `episodes/EP001_edit.json` and use `scripts/assemble_episode.py` with FFmpeg to assemble the PNG sequences into MP4 and create subtitles. See `docs/SHOT_DATA_SCHEMA.md` for the commands and current limitations.
