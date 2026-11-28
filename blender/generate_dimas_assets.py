@@ -272,6 +272,102 @@ def environment():
     bpy.context.scene.render.resolution_percentage=100
     bpy.context.scene.frame_end=48
 
+def create_environment_sets():
+    """Create distinct reusable environment blockouts in dedicated collections."""
+    scene_collection=bpy.context.scene.collection
+
+    def build_collection(name, builder):
+        collection=bpy.data.collections.new(name)
+        scene_collection.children.link(collection)
+        before=set(bpy.data.objects)
+        builder()
+        created=set(bpy.data.objects)-before
+        for obj in created:
+            for old_collection in list(obj.users_collection):
+                old_collection.objects.unlink(obj)
+            collection.objects.link(obj)
+
+    def dimas_house():
+        x=30
+        cube("DimasHouse_Floor",(x,0,0),(12,10,.22),WALL,.04)
+        cube("DimasHouse_BackWall",(x,4,1.6),(12,.22,3.2),WALL,.04)
+        cube("DimasHouse_LeftWall",(x-6,0,1.6),(.22,8,3.2),WALL,.04)
+        cube("DimasHouse_RightWall",(x+6,0,1.6),(.22,8,3.2),WALL,.04)
+        cube("DimasHouse_Sofa",(x-2,-1,.65),(3.2,1.1,1.1),BLUE,.18)
+        cube("DimasHouse_CoffeeTable",(x,-1,.42),(2,.9,.18),BARK,.06)
+        cube("DimasHouse_TVStand",(x+3,2,.45),(2.2,.6,.9),BARK,.05)
+        cube("DimasHouse_TV",(x+3,1.65,1.55),(1.8,.12,1.1),BLACK,.04)
+        cube("DimasHouse_DiningTable",(x-3,2,.8),(2.2,1.2,.12),BARK,.04)
+        for dx in (-3.7,-2.3):
+            cube("DimasHouse_Chair",(x+dx,2,0.48),(.55,.55,.95),BLUE,.05)
+        cube("DimasHouse_Bed",(x+3,-2,.45),(3.2,3.6,.55),WHITE,.08)
+        cube("DimasHouse_Wardrobe",(x+5,2,1.35),(1.2,1,2.7),BARK,.06)
+
+    def school():
+        x=60
+        cube("School_Courtyard",(x,0,-.12),(18,14,.24),ROAD,.03)
+        cube("School_MainBuilding",(x,5,2.4),(13,2.2,4.8),WALL,.06)
+        cube("School_Roof",(x,5,4.9),(13.5,2.6,.25),BLUE,.04)
+        for i in range(5):
+            px=x-5+i*2.5
+            cube("School_ClassroomDoor",(px,3.82,1.25),(.9,.12,2.5),BARK,.025)
+            cube("School_UpperWindow",(px,3.8,3.5),(1.1,.08,.8),WHITE,.02)
+        cube("School_FlagPole",(x-7,-3,3),(.08,.08,6),METAL,.02)
+        cube("School_Flag",(x-6.55,-3,5.35),(.9,.06,.55),YELLOW,.02)
+        cube("School_BasketballHoopPost",(x+7,-2,2.3),(.12,.12,4.6),METAL,.02)
+        cube("School_BasketballBackboard",(x+7,-2,4.4),(1.2,.12,.8),WHITE,.03)
+        uv("School_BasketballRim",(x+7,-2.65,4.05),(.42,.08,.08),YELLOW,None,16,8)
+        for px in (x-8,x+8):
+            cube("School_GatePost",(px,-5,1.5),(.25,.25,3),METAL,.03)
+        cube("School_GateBeam",(x,-5,2.9),(16,.25,.22),BLUE,.03)
+
+    def warung():
+        x=90
+        cube("Warung_Floor",(x,0,0),(8,7,.2),WALL,.03)
+        for px in (x-4,x+4):
+            cube("Warung_Support",(px,1,1.8),(.18,.18,3.6),BARK,.03)
+        cube("Warung_Counter",(x,-1,1),(6,.8,1.2),BARK,.05)
+        cube("Warung_Roof",(x,1,3.7),(8,7,.25),BLUE,.04)
+        cube("Warung_Awning",(x,-2.7,2.8),(8,1.5,.16),YELLOW,.03)
+        for i in range(4):
+            cube("Warung_Shelf",(x-2.5+i*1.6,1.5,2.1),(1.2,.25,1.4),BARK,.03)
+        for i in range(3):
+            cube("Warung_Stool",(x-2+i*2,-3,.45),(.55,.55,.9),METAL,.04)
+        cube("Warung_Signboard",(x,-2.95,3.35),(3,.12,.55),BLUE,.03)
+
+    def pos_ronda():
+        x=120
+        cube("PosRonda_Platform",(x,0,.08),(6,5,.2),WALL,.03)
+        for px in (x-2.7,x+2.7):
+            for py in (-2,2):
+                cube("PosRonda_Pillar",(px,py,1.4),(.18,.18,2.8),BARK,.025)
+        cube("PosRonda_Roof",(x,0,2.9),(6.5,5.5,.3),BLUE,.05)
+        cube("PosRonda_Bench",(x,-1,.65),(3,.55,.9),BARK,.05)
+        cube("PosRonda_Table",(x,1,.85),(1.2,.8,.12),BARK,.03)
+        cube("PosRonda_BulletinBoard",(x,1.92,1.8),(2,.12,1.2),WALL,.03)
+
+    def taman():
+        x=150
+        cube("Park_Grass",(x,0,-.12),(16,14,.24),GREEN,.03)
+        cube("Park_Path",(x,0,.02),(2.4,14,.08),WALL,.03)
+        for px in (x-5,x+5):
+            cube("Park_TreeTrunk",(px,1,1.4),(.35,.35,2.8),BARK,.05)
+            uv("Park_TreeCanopy",(px,1,3.3),(1.2,1.1,1.35),LEAF,None,16,10)
+        cube("Park_BenchSeat",(x-2,-2,.55),(2.4,.5,.12),BARK,.04)
+        cube("Park_BenchBack",(x-2,-1.78,.95),(2.4,.12,.8),BARK,.04)
+        for px in (x-6,x+6):
+            cube("Park_LampPost",(px,-3,1.8),(.12,.12,3.6),METAL,.025)
+            uv("Park_Lamp",(px,-3,3.7),(.25,.25,.18),YELLOW,None,12,8)
+        cube("Park_PlaygroundMat",(x+3,2,.08),(4,3,.12),BLUE,.03)
+        cube("Park_Slide",(x+3,2,1.0),(.18,2,1.8),YELLOW,.03)
+
+    build_collection("SET_01_DIMAS_HOUSE_INTERIOR",dimas_house)
+    build_collection("SET_02_SMA_CENDANA_ASRI",school)
+    build_collection("SET_03_WARUNG_BU_TINI",warung)
+    build_collection("SET_04_POS_RONDA",pos_ronda)
+    build_collection("SET_05_TAMAN_KOMPLEKS",taman)
+
+
 def main():
     clear_scene()
     dimas=make_character("DIMAS",0)
@@ -287,6 +383,7 @@ def main():
     make_character("RENO",2.2,shirt=mat("Reno | rust",(.42,.16,.09)),pants=GREY)
     make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
     environment()
+    create_environment_sets()
     out_dir=os.path.abspath(os.getcwd())
     # Save the editable scene before preview rendering so the main asset survives
     # even if a headless renderer fails on a runner.
