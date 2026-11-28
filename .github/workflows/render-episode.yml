@@ -1,0 +1,88 @@
+name: Render DIMAS episode video
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode yang akan dirender
+        required: true
+        type: choice
+        options:
+          - EP001
+          - EP002
+      format:
+        description: Format video
+        required: true
+        type: choice
+        options:
+          - shorts
+          - long
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender, FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core
+          python -m pip install --upgrade pip pillow
+
+      - name: Select episode manifests
+        id: select
+        shell: bash
+        run: |
+          EPISODE="${{ inputs.episode }}"
+          FORMAT="${{ inputs.format }}"
+          SUFFIX=""
+          if [ "$FORMAT" = "long" ]; then SUFFIX="_long"; fi
+          echo "episode=$EPISODE" >> "$GITHUB_OUTPUT"
+          echo "suffix=$SUFFIX" >> "$GITHUB_OUTPUT"
+          echo "shots=episodes/${EPISODE}_shots${SUFFIX}.json" >> "$GITHUB_OUTPUT"
+          echo "edit=episodes/${EPISODE}_edit${SUFFIX}.json" >> "$GITHUB_OUTPUT"
+          echo "render_dir=build/renders/${EPISODE}${SUFFIX}" >> "$GITHUB_OUTPUT"
+          echo "output=build/${EPISODE}${SUFFIX}.mp4" >> "$GITHUB_OUTPUT"
+
+      - name: Generate editable Blender scene
+        run: |
+          mkdir -p build
+          cd build
+          xvfb-run -a blender --background --python ../blender/generate_dimas_assets.py
+          blender --background dimas_starter_scene.blend --python ../blender/validate_generated_scene.py
+
+      - name: Validate selected shot manifest
+        run: |
+          blender --background build/dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest "${{ steps.select.outputs.shots }}" --validate-only
+
+      - name: Render every shot frame
+        run: |
+          xvfb-run -a blender --background build/dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest "${{ steps.select.outputs.shots }}" --output "${{ steps.select.outputs.render_dir }}" --render
+
+      - name: Assemble MP4 and subtitles
+        run: |
+          python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --output "${{ steps.select.outputs.output }}"
+
+      - name: Generate YouTube thumbnail
+        shell: bash
+        run: |
+          FIRST_SHOT=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["shots"][0]["id"])' "${{ steps.select.outputs.shots }}")
+          TITLE=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["title"])' "${{ steps.select.outputs.shots }}")
+          python scripts/create_thumbnail.py --image "${{ steps.select.outputs.render_dir }}/$FIRST_SHOT/frame_0001.png" --output "build/${{ steps.select.outputs.episode }}${{ steps.select.outputs.suffix }}_thumbnail.png" --title "$TITLE"
+
+      - name: Upload finished video package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.select.outputs.episode }}-${{ inputs.format }}-ready-to-review
+          path: |
+            build/*.mp4
+            build/*thumbnail.png
+            build/dimas_starter_scene.blend
+          if-no-files-found: error
+          retention-days: 14
