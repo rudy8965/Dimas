@@ -19,7 +19,8 @@
       "aspect_ratio": "16:9",
       "location": "dimas_house_bedroom",
       "characters": [
-        "dimas"
+        "dimas",
+        "raka"
       ],
       "action": "DIMAS_IDLE_BREATHING",
       "description": "Dimas membuka dompet kecil dan sadar uang jajannya tidak ada.",
@@ -44,7 +45,9 @@
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
-        "dimas"
+        "dimas",
+        "raka",
+        "ibu_sri"
       ],
       "action": "DIMAS_RUN_BLOCKOUT",
       "description": "Dimas mencari uang di sekitar sofa dan meja.",
@@ -69,7 +72,8 @@
       "aspect_ratio": "16:9",
       "location": "warung_bu_tini",
       "characters": [
-        "dimas"
+        "dimas",
+        "bu_tini"
       ],
       "action": "DIMAS_WALK_BLOCKOUT",
       "description": "Dimas berjalan ke warung untuk bertanya kepada Bu Tini.",
@@ -119,7 +123,8 @@
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
-        "dimas"
+        "dimas",
+        "raka"
       ],
       "action": "DIMAS_WALK_BLOCKOUT",
       "description": "Dimas pulang dan meminta maaf kepada Raka.",
@@ -144,7 +149,8 @@
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
-        "dimas"
+        "dimas",
+        "raka"
       ],
       "action": "DIMAS_IDLE_BREATHING",
       "description": "Dimas dan Raka berdamai setelah uang ditemukan.",
