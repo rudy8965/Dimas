@@ -113,9 +113,9 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
     scene.render.fps = fps
     scene.render.resolution_percentage = 100
     if shot["aspect_ratio"] == "9:16":
-        scene.render.resolution_x, scene.render.resolution_y = 540, 960
+        scene.render.resolution_x, scene.render.resolution_y = ((540, 960) if preview_only else (1080, 1920))
     else:
-        scene.render.resolution_x, scene.render.resolution_y = 960, 540
+        scene.render.resolution_x, scene.render.resolution_y = ((960, 540) if preview_only else (1920, 1080))
     camera = bpy.data.objects.get("Shot_Camera")
     if camera is None:
         camera_data = bpy.data.cameras.new("Shot_Camera_Data")
