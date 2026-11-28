@@ -28,4 +28,4 @@ Render PNG frame sequences per shot:
 blender --background dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest episodes/EP001_shots.json --output renders/EP001 --render
 ```
 
-The current renderer creates image sequences only. Audio mixing, subtitles, final MP4 assembly, location-specific set dressing, and production-quality animation are not yet included.
+The renderer creates image sequences. Add `--preview-only` with `--render` to render only the first frame of each shot as a quick smoke test. GitHub Actions runs this preview render for all shots and includes the PNGs in its artifact. Audio mixing, subtitles, final MP4 assembly, location-specific set dressing, and production-quality animation are not yet included.
