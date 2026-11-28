@@ -5,10 +5,10 @@
   "aspect_ratio": "16:9",
   "render_directory": "renders/EP002_LONG",
   "subtitle_style": {
-    "font_name": "Arial",
-    "font_size": 22,
-    "margin_v": 72,
-    "outline": 2
+    "font_name": "DejaVu Sans",
+    "font_size": 42,
+    "margin_v": 100,
+    "outline": 3
   },
   "voiceover_file": null,
   "music_file": null,
