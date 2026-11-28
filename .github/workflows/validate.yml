@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - name: Validate repository structure
         run: python scripts/validate_project.py
+      - name: Compile Python pipeline scripts
+        run: python -m py_compile scripts/*.py blender/*.py
