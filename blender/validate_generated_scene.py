@@ -64,6 +64,39 @@ if rig is not None:
             if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
                 errors.append("%s has no Dimas armature modifier" % obj.name)
 
+supporting_characters = ("RAKA", "IBU_SRI", "BU_TINI")
+support_actions = []
+for character_name in supporting_characters:
+    character_root = bpy.data.objects.get(character_name + "_ROOT")
+    character_rig = bpy.data.objects.get(character_name + "_ROOT_RIG")
+    if character_root is None:
+        errors.append("Missing supporting character root: " + character_name)
+    if character_rig is None or character_rig.type != "ARMATURE":
+        errors.append("Missing supporting character rig: " + character_name)
+        continue
+    required_support_actions = {
+        character_name + "_IDLE_BREATHING",
+        character_name + "_WALK_BLOCKOUT",
+    }
+    support_actions.extend(required_support_actions)
+    missing_support_actions = required_support_actions - set(bpy.data.actions.keys())
+    if missing_support_actions:
+        errors.append("Missing %s actions: %s" % (character_name, ", ".join(sorted(missing_support_actions))))
+    support_meshes = [
+        obj for obj in bpy.data.objects
+        if obj.type == "MESH"
+        and any(mod.type == "ARMATURE" and mod.object == character_rig for mod in obj.modifiers)
+    ]
+    if len(support_meshes) < 15:
+        errors.append("%s has fewer than 15 rig-bound meshes (found %d)" % (character_name, len(support_meshes)))
+    if "root" not in character_rig.data.bones or "head" not in character_rig.data.bones:
+        errors.append("%s rig is missing root/head bones" % character_name)
+
+for action_name in support_actions:
+    action = bpy.data.actions.get(action_name)
+    if action is not None and not any(len(fc.keyframe_points) for fc in action.fcurves):
+        errors.append("Supporting animation action has no keyframes: " + action_name)
+
 for action_name in expected_actions:
     action = bpy.data.actions.get(action_name)
     if action is not None and not any(len(fc.keyframe_points) for fc in action.fcurves):
