@@ -402,10 +402,22 @@ def main():
     create_pose_action(rig,"DIMAS_IDLE_BREATHING",48,.025,.025,.035)
     create_pose_action(rig,"DIMAS_JUMP_BLOCKOUT",32,.16,.32,.12)
     rig.animation_data.action=walk_action
-    # supporting cast silhouettes with distinct palette/material accents
+    # Supporting cast: blockout meshes plus independent reusable rigs and idle/walk clips.
     make_character("BIMO",-2.2,shirt=BLUE,pants=GREY)
     make_character("RENO",2.2,shirt=mat("Reno | rust",(.42,.16,.09)),pants=GREY)
     make_character("NISA",4.4,shirt=mat("Nisa | teal",(.08,.32,.30)),pants=GREY)
+
+    support_specs = [
+        ("RAKA",7.0,mat("Raka | mustard",(.62,.39,.10)),GREY),
+        ("IBU_SRI",9.5,mat("Ibu Sri | plum",(.34,.13,.28)),mat("Ibu Sri | dark skirt",(.16,.12,.18))),
+        ("BU_TINI",12.0,mat("Bu Tini | olive",(.30,.34,.12)),mat("Bu Tini | brown",(.24,.15,.09))),
+    ]
+    for character_name, x_pos, shirt_mat, pants_mat in support_specs:
+        character_root=make_character(character_name,x_pos,shirt=shirt_mat,pants=pants_mat)
+        character_rig=add_basic_armature(character_root)
+        create_pose_action(character_rig,character_name+"_IDLE_BREATHING",48,.025,.025,.035)
+        create_pose_action(character_rig,character_name+"_WALK_BLOCKOUT",48,.42,.06,.32)
+        character_rig.animation_data.action=bpy.data.actions[character_name+"_IDLE_BREATHING"]
     environment()
     create_environment_sets()
     create_ep002_props()
