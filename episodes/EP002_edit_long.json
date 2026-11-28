@@ -1,0 +1,47 @@
+{
+  "episode_id": "EP002_LONG",
+  "title": "Uang Jajan yang Hilang",
+  "fps": 24,
+  "aspect_ratio": "16:9",
+  "render_directory": "renders/EP002_LONG",
+  "subtitle_style": {
+    "font_name": "Arial",
+    "font_size": 22,
+    "margin_v": 72,
+    "outline": 2
+  },
+  "voiceover_file": null,
+  "music_file": null,
+  "shots": [
+    {
+      "id": "ep002_sh010",
+      "duration_seconds": 3,
+      "subtitle": "Uang jajan Dimas mendadak hilang."
+    },
+    {
+      "id": "ep002_sh020",
+      "duration_seconds": 4,
+      "subtitle": "Ia mencari ke mana-mana, lalu mulai menuduh Raka."
+    },
+    {
+      "id": "ep002_sh030",
+      "duration_seconds": 4,
+      "subtitle": "Bu Tini menyuruhnya mengingat kapan terakhir memegang uang."
+    },
+    {
+      "id": "ep002_sh040",
+      "duration_seconds": 4,
+      "subtitle": "Dimas ingat: uang itu ia masukkan ke saku samping tas."
+    },
+    {
+      "id": "ep002_sh050",
+      "duration_seconds": 4,
+      "subtitle": "Uangnya ditemukan. Dimas pulang untuk meminta maaf."
+    },
+    {
+      "id": "ep002_sh060",
+      "duration_seconds": 3,
+      "subtitle": "Periksa dulu sebelum menuduh. Kepercayaan juga harus dijaga."
+    }
+  ]
+}
