@@ -170,6 +170,36 @@ def animate_root(rig, action_name, distance, frames, bounce):
         for kp in fc.keyframe_points: kp.interpolation="BEZIER"
     return action
 
+def create_pose_action(rig, action_name, frames, stride, bounce=0.0, arm_swing=0.0):
+    """Create a reusable named pose-cycle action on the character armature."""
+    rig.animation_data_create()
+    action=bpy.data.actions.new(action_name)
+    rig.animation_data.action=action
+    keyframes=[(1,-1.0),(frames//4,0.0),(frames//2,1.0),(3*frames//4,0.0),(frames,-1.0)]
+    for bone_name,phase in [
+        ("thigh.L",1),("thigh.R",-1),
+        ("upper_arm.L",-1),("upper_arm.R",1)]:
+        pb=rig.pose.bones.get(bone_name)
+        if not pb:
+            continue
+        pb.rotation_mode="XYZ"
+        amplitude=stride if bone_name.startswith("thigh") else arm_swing
+        for frame,value in keyframes:
+            pb.rotation_euler.y=value*phase*amplitude
+            pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone_name)
+    for frame,value in [(1,0),(frames//4,bounce),(frames//2,0),(3*frames//4,bounce),(frames,0)]:
+        pb=rig.pose.bones.get("spine")
+        if pb:
+            pb.rotation_mode="XYZ"
+            pb.rotation_euler.x=value*0.08
+            pb.keyframe_insert(data_path="rotation_euler",frame=frame,group="spine")
+    for fc in action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation="BEZIER"
+    action["motion_type"]=action_name.lower()
+    return action
+
+
 def environment():
     cube("Street",(0,2,-.18),(22,9,.3),ROAD,.02)
     for i in range(5):
@@ -200,7 +230,12 @@ def main():
     clear_scene()
     dimas=make_character("DIMAS",0)
     rig=add_basic_armature(dimas)
-    animate_root(rig,"DIMAS_WALK_BLOCKOUT",2.5,48,.08)
+    walk_action=animate_root(rig,"DIMAS_WALK_BLOCKOUT",2.5,48,.08)
+    # Reusable action-library clips for blocking scenes. Keep walk active by default.
+    create_pose_action(rig,"DIMAS_RUN_BLOCKOUT",24,.82,.18, .55)
+    create_pose_action(rig,"DIMAS_IDLE_BREATHING",48,.025,.025,.035)
+    create_pose_action(rig,"DIMAS_JUMP_BLOCKOUT",32,.16,.32,.12)
+    rig.animation_data.action=walk_action
     # supporting cast silhouettes with distinct palette/material accents
     make_character("BIMO",-2.2,shirt=BLUE,pants=GREY)
     make_character("RENO",2.2,shirt=mat("Reno | rust",(.42,.16,.09)),pants=GREY)
