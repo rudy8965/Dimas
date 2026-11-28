@@ -50,7 +50,7 @@ def validate_shots(data):
     actions = {action.name for action in bpy.data.actions}
     seen = set()
     for index, shot in enumerate(data["shots"], 1):
-        required = ("id", "duration_seconds", "aspect_ratio", "location", "characters", "action", "camera", "frame_start")
+        required = ("id", "duration_seconds", "aspect_ratio", "location", "characters", "action", "camera")
         missing = [key for key in required if key not in shot]
         if missing:
             fail("Shot %d missing fields: %s" % (index, ", ".join(missing)))
@@ -71,8 +71,6 @@ def validate_shots(data):
                 fail("Shot %s camera missing %s." % (shot["id"], key))
         if len(camera["location"]) != 3 or len(camera["rotation_euler_degrees"]) != 3 or camera["lens"] <= 0:
             fail("Shot %s has invalid camera settings." % shot["id"])
-        if not isinstance(shot["frame_start"], int) or shot["frame_start"] < 1:
-            fail("Shot %s frame_start must be a positive integer." % shot["id"])
     return rig
 
 def configure_shot(scene, rig, shot, fps, output_dir, render):
@@ -93,11 +91,20 @@ def configure_shot(scene, rig, shot, fps, output_dir, render):
     camera.data.lens = shot["camera"]["lens"]
     scene.camera = camera
     rig.animation_data_create()
-    rig.animation_data.action = bpy.data.actions[shot["action"]]
+    # Use an NLA strip so short action clips repeat to fill the shot duration.
+    for old_track in list(rig.animation_data.nla_tracks):
+        rig.animation_data.nla_tracks.remove(old_track)
+    rig.animation_data.action = None
+    action = bpy.data.actions[shot["action"]]
+    track = rig.animation_data.nla_tracks.new()
+    track.name = "SHOT_" + shot["id"]
+    strip = track.strips.new(shot["action"], 1, action)
+    action_length = max(1.0, action.frame_range[1] - action.frame_range[0])
     frame_count = max(1, int(round(shot["duration_seconds"] * fps)))
-    start = shot["frame_start"]
-    scene.frame_start = start
-    scene.frame_end = start + frame_count - 1
+    strip.repeat = max(1.0, frame_count / action_length)
+    scene.frame_start = 1
+    scene.frame_end = frame_count
+    scene.frame_set(1)
     if not render:
         return
     shot_dir = os.path.join(output_dir, shot["id"])
