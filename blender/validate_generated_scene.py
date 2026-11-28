@@ -85,6 +85,20 @@ else:
         if not any(obj.type == "MESH" for obj in collection.objects):
             errors.append("Environment collection has no mesh props: " + collection_name)
 
+
+props_collection = bpy.data.collections.get("PROPS_EP002_UANG_JAJAN")
+if props_collection is None:
+    errors.append("Missing Episode 02 prop collection: PROPS_EP002_UANG_JAJAN")
+else:
+    required_props = {
+        "EP002_SchoolBag_Main", "EP002_SchoolBag_FrontPocket",
+        "EP002_Wallet_Body", "EP002_Banknote_00",
+        "EP002_SchoolBook_00", "EP002_SmallToy_Ball",
+    }
+    missing_props = required_props - {obj.name for obj in props_collection.objects}
+    if missing_props:
+        errors.append("Missing Episode 02 props: " + ", ".join(sorted(missing_props)))
+
 if errors:
     print("DIMAS SCENE VALIDATION FAILED")
     for error in errors:
