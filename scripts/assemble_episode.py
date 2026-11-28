@@ -35,6 +35,8 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--render-dir", default=None)
     parser.add_argument("--voiceover-file", default=None)
+    parser.add_argument("--music-file", default=None)
+    parser.add_argument("--sfx-file", default=None)
     parser.add_argument("--keep-temp", action="store_true")
     args = parser.parse_args()
 
@@ -42,6 +44,10 @@ def main():
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
     if args.voiceover_file:
         data["voiceover_file"] = args.voiceover_file
+    if args.music_file:
+        data["music_file"] = args.music_file
+    if args.sfx_file:
+        data["sfx_file"] = args.sfx_file
     fps = int(data.get("fps", 24))
     if fps <= 0:
         raise ValueError("fps must be positive")
@@ -92,7 +98,7 @@ def main():
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
                "-f", "concat", "-safe", "0", "-i", str(concat_path)]
     audio_inputs = []
-    for key in ("voiceover_file", "music_file"):
+    for key in ("voiceover_file", "music_file", "sfx_file"):
         value = data.get(key)
         if value:
             audio = Path(value)
@@ -118,15 +124,19 @@ def main():
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
 
-    if len(audio_inputs) == 2:
-        command += ["-filter_complex",
-                    "[1:a]volume=1.0[voice];[2:a]volume=0.16[music];"
-                    "[voice][music]amix=inputs=2:duration=first:dropout_transition=2[aout]",
-                    "-map", "0:v:0", "-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
-    elif len(audio_inputs) == 1:
-        command += ["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "192k"]
+    if audio_inputs:
+        labels = []
+        filters = []
+        for index, audio in enumerate(audio_inputs, start=1):
+            key = ('voiceover_file', 'music_file', 'sfx_file')[index - 1]
+            volume = {'voiceover_file': '1.0', 'music_file': '0.16', 'sfx_file': '0.48'}[key]
+            label = 'a' + str(index)
+            filters.append('[' + str(index) + ':a]volume=' + volume + '[' + label + ']')
+            labels.append('[' + label + ']')
+        filters.append(''.join(labels) + 'amix=inputs=' + str(len(labels)) + ':duration=first:dropout_transition=2[aout]')
+        command += ['-filter_complex', ';'.join(filters), '-map', '0:v:0', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k']
     else:
-        command += ["-map", "0:v:0", "-an"]
+        command += ['-map', '0:v:0', '-an']
     command.append(str(output))
     try:
         run(command)
