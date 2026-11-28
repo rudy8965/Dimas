@@ -140,6 +140,11 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
                 prop["base_x"] = prop.location.x
             prop.location.x = float(prop["base_x"]) + delta
     active = set(shot["characters"])
+    for extra_name in ("BIMO", "RENO", "NISA"):
+        extra_collection = bpy.data.collections.get("CHARACTER_" + extra_name)
+        if extra_collection is not None:
+            extra_collection.hide_render = extra_name.lower() not in active
+            extra_collection.hide_viewport = extra_name.lower() not in active
     requested = dict(shot.get("character_actions", {}))
     requested["dimas"] = shot["action"]
     for character_id, (rig_name, root_name, relative_x) in CHARACTER_RIGS.items():
