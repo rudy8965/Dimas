@@ -23,7 +23,7 @@ errors = [f"Missing required file: {name}" for name in REQUIRED if not (ROOT / n
 if "DIMAS" not in (ROOT / "README.md").read_text(encoding="utf-8"):
     errors.append("README must identify project as DIMAS.")
 
-SUPPORTED_CHARACTERS = {"dimas", "raka", "ibu_sri", "bu_tini"}
+SUPPORTED_CHARACTERS = {"dimas", "raka", "ibu_sri", "bu_tini", "budi", "dina", "pak_joko"}
 SUPPORTED_DIMAS_ACTIONS = {
     "DIMAS_WALK_BLOCKOUT", "DIMAS_RUN_BLOCKOUT", "DIMAS_IDLE_BREATHING",
     "DIMAS_JUMP_BLOCKOUT", "DIMAS_SEARCH_BLOCKOUT", "DIMAS_APOLOGIZE_BLOCKOUT",
@@ -32,12 +32,18 @@ SUPPORTED_ACTIONS = SUPPORTED_DIMAS_ACTIONS | {
     "RAKA_IDLE_BREATHING", "RAKA_WALK_BLOCKOUT", "RAKA_REACT_BLOCKOUT",
     "IBU_SRI_IDLE_BREATHING", "IBU_SRI_WALK_BLOCKOUT", "IBU_SRI_TALK_BLOCKOUT",
     "BU_TINI_IDLE_BREATHING", "BU_TINI_WALK_BLOCKOUT", "BU_TINI_TALK_BLOCKOUT",
+    "BUDI_IDLE_BREATHING", "BUDI_WALK_BLOCKOUT", "BUDI_TALK_BLOCKOUT",
+    "DINA_IDLE_BREATHING", "DINA_WALK_BLOCKOUT", "DINA_TALK_BLOCKOUT",
+    "PAK_JOKO_IDLE_BREATHING", "PAK_JOKO_WALK_BLOCKOUT", "PAK_JOKO_TALK_BLOCKOUT",
 }
 PROPS = {
     "EP002_SchoolBag_Main", "EP002_SchoolBag_FrontPocket", "EP002_SchoolBag_TopFlap",
     "EP002_Wallet_Body", "EP002_Wallet_Fold", "EP002_Banknote_00",
     "EP002_Banknote_01", "EP002_Banknote_02", "EP002_SchoolBook_00",
     "EP002_SchoolBook_01", "EP002_SchoolBook_02", "EP002_SmallToy_Ball",
+    "EP001_Phone_Body", "EP001_Phone_Screen", "EP001_Sock_Left",
+    "EP001_Sock_Right", "EP001_Folded_Uniform", "EP001_Bread",
+    "EP001_Water_Bottle", "EP001_School_Bag",
 }
 
 for episode in ("EP001", "EP002"):
