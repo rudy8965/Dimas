@@ -36,3 +36,7 @@ Animasi 3D modern yang detail dan lembut, dengan siluet karakter sedikit geometr
 Jangan pernah menyimpan Personal Access Token, API key, password, atau kredensial di repositori. Gunakan GitHub Actions Secrets.
 
 Lihat [status aset](assets/ASSET_STATUS.md) sebelum menganggap suatu aset telah selesai.
+
+## Shot manifest dan rendering
+
+Contoh shot data untuk episode pertama ada di `episodes/EP001_shots.json`. Blender helper `blender/assemble_shots.py` memvalidasi manifest terhadap rig dan action yang tersedia, lalu dapat merender PNG sequence per shot. GitHub Actions menjalankan validasi manifest setelah scene berhasil dibuat. Perintah manual dan batasan pipeline ada di `docs/SHOT_DATA_SCHEMA.md`.
