@@ -19,12 +19,12 @@ jobs:
       - name: Install Blender and utilities
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender xvfb
       - name: Generate starter scene
         run: |
           mkdir -p build
           cd build
-          blender --background --python ../blender/generate_dimas_assets.py
+          xvfb-run -a blender --background --python ../blender/generate_dimas_assets.py
           ls -lah
       - name: Upload generated Blender project
         uses: actions/upload-artifact@v4
