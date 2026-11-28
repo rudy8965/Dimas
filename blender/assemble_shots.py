@@ -92,6 +92,12 @@ def validate_shots(data):
             action_name = requested.get(character_id, DEFAULT_ACTIONS[character_id])
             if action_name not in actions:
                 fail("Shot %s references unavailable action %s for %s." % (shot["id"], action_name, character_id))
+        prop_names = set(shot.get("props", []))
+        prop_collection = bpy.data.collections.get("PROPS_EP002_UANG_JAJAN")
+        available_props = {obj.name for obj in prop_collection.objects} if prop_collection else set()
+        missing_props = prop_names - available_props
+        if missing_props:
+            fail("Shot %s references unavailable props: %s" % (shot["id"], ", ".join(sorted(missing_props))))
         environment = shot.get("environment_collection")
         if environment is not None and environment not in ENVIRONMENT_OFFSETS:
             fail("Shot %s references unknown environment collection %s." % (shot["id"], environment))
@@ -122,6 +128,15 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
         if collection is not None:
             collection.hide_render = (collection_name != environment)
             collection.hide_viewport = (collection_name != environment)
+    props_collection = bpy.data.collections.get("PROPS_EP002_UANG_JAJAN")
+    active_props = set(shot.get("props", []))
+    if props_collection is not None:
+        props_collection.hide_render = not bool(active_props)
+        props_collection.hide_viewport = not bool(active_props)
+        # Props are authored at the house set origin (x=30); move to this set.
+        delta = offset - 30
+        for prop in props_collection.objects:
+            prop.location.x += delta
     active = set(shot["characters"])
     requested = dict(shot.get("character_actions", {}))
     requested["dimas"] = shot["action"]
