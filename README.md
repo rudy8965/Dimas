@@ -6,7 +6,8 @@ Proyek produksi serial animasi 3D tentang kehidupan remaja Indonesia, keluarga, 
 - Fondasi kreatif dan dokumentasi produksi: tersedia.
 - Prompt visual, karakter, lokasi, gerakan, audio, dan storyboard: tersedia.
 - Validasi repositori melalui GitHub Actions: tersedia.
-- Model 3D, rig, animasi final, rekaman suara, musik, dan render episode: **belum dibuat**; perlu diproduksi menggunakan Blender atau layanan aset/audio yang dipilih.
+- Model karakter, rig, set lokasi, dan properti **blockout**: tersedia untuk Dimas, Raka, Ibu Sri, dan Bu Tini; belum setara aset final bertekstur.
+- Animasi final, facial rig/lip-sync, rekaman suara, musik, render penuh, dan MP4 final: **belum selesai**.
 
 ## Arah visual kanonis
 Animasi 3D modern yang detail dan lembut, dengan siluet karakter sedikit geometris/blocky dan proporsi stylized. Bukan pixel art, bukan sprite 2D, dan bukan desain generik yang terlalu bulat. Pertahankan identitas karakter pada seluruh sudut kamera, ekspresi, kostum, dan episode.
@@ -39,7 +40,7 @@ Lihat [status aset](assets/ASSET_STATUS.md) sebelum menganggap suatu aset telah 
 
 ## Shot manifest dan rendering
 
-Contoh shot data untuk episode pertama ada di `episodes/EP001_shots.json`. Blender helper `blender/assemble_shots.py` memvalidasi manifest terhadap rig dan action yang tersedia, lalu dapat merender PNG sequence per shot. GitHub Actions menjalankan validasi manifest setelah scene berhasil dibuat. Perintah manual dan batasan pipeline ada di `docs/SHOT_DATA_SCHEMA.md`.
+Shot data episode 01 dan 02 tersedia dalam manifest Shorts dan long-form. Blender helper `blender/assemble_shots.py` memvalidasi manifest terhadap rig/action yang tersedia, mengatur karakter yang tampil pada setiap shot, lalu dapat merender PNG sequence per shot. Untuk EP002, renderer sudah mengintegrasikan rig blockout Raka, Ibu Sri, dan Bu Tini. GitHub Actions memvalidasi kedua format dan membuat preview frame pertama tiap shot. Perintah manual dan batasan pipeline ada di `docs/SHOT_DATA_SCHEMA.md`.
 
 ## MP4 assembly and subtitles
 
@@ -52,4 +53,4 @@ Render one format at a time using its matching shot manifest, then run `scripts/
 
 ## Episode 02 — Uang Jajan yang Hilang
 
-Paket produksi awal Episode 02 tersedia dalam `episodes/EP002_Uang_Jajan_yang_Hilang.md`, manifest shot vertikal dan widescreen (`EP002_shots*.json`), serta manifest subtitle/edit (`EP002_edit*.json`). Manifest ini dapat divalidasi dan dipakai untuk render preview menggunakan pipeline Blender yang sama seperti EP001. Statusnya masih script/storyboard + blockout; karakter pendukung dan properti khusus belum menjadi aset final.
+Paket produksi awal Episode 02 tersedia dalam `episodes/EP002_Uang_Jajan_yang_Hilang.md`, manifest shot vertikal dan widescreen (`EP002_shots*.json`), serta manifest subtitle/edit (`EP002_edit*.json`). Manifest ini dapat divalidasi dan dipakai untuk render preview menggunakan pipeline Blender yang sama seperti EP001. Statusnya script/storyboard + blockout. Raka, Ibu Sri, dan Bu Tini kini memiliki rig independen dan aksi idle/walk dasar; properti khusus EP002 juga tersedia sebagai blockout. Belum ada facial rig/lip-sync atau MP4 final.
