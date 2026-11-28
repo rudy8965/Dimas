@@ -29,7 +29,8 @@
           24
         ],
         "lens": 50
-      }
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
     },
     {
       "id": "ep001_sh020",
@@ -53,7 +54,8 @@
           28
         ],
         "lens": 42
-      }
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
     },
     {
       "id": "ep001_sh030",
