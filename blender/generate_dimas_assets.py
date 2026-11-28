@@ -132,7 +132,7 @@ def add_basic_armature(root):
         if parent: b.parent=arm_data.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT"); rig.select_set(False)
 
-    # Rigid weights keep the stylized blockout parts attached to the correct bones.
+    # Rigid weights keep body parts and secondary details attached to the correct bones, including face, collar, pockets, cuffs and shoe laces.
     for obj in list(root.children):
         if obj.type != "MESH":
             continue
@@ -140,8 +140,14 @@ def add_basic_armature(root):
         side="L" if obj.location.x < 0 else "R"
         if "_torso" in n or "_neck" in n:
             bone="spine"
-        elif any(k in n for k in ("_head","_hair","_curl","_eye","_brow","_nose")):
+        elif any(k in n for k in ("_head","_hair","_curl","_eye","_brow","_nose","_ear","_mouth")):
             bone="head"
+        elif "_shirt_collar" in n:
+            bone="spine"
+        elif "_cargo_pocket" in n or "_cargo_flap" in n:
+            bone="thigh."+side
+        elif "_sleeve_cuff" in n:
+            bone="upper_arm."+side
         elif "_upper_arm" in n:
             bone="upper_arm."+side
         elif any(k in n for k in ("_forearm","_hand","wristband")):
@@ -150,7 +156,7 @@ def add_basic_armature(root):
             bone="thigh."+side
         elif "_shin" in n:
             bone="shin."+side
-        elif any(k in n for k in ("_sneaker","_sole")):
+        elif any(k in n for k in ("_sneaker","_sole","_shoe_tongue","_shoelace")):
             bone="foot."+side
         else:
             continue
