@@ -41,6 +41,29 @@ if rig is not None:
     if len(bound_meshes) < 15:
         errors.append("Expected at least 15 mesh parts bound to the Dimas armature; found %d" % len(bound_meshes))
 
+    # Regression checks: secondary details must deform with their intended bones.
+    detail_bone_checks = {
+        "DIMAS_ear": "head",
+        "DIMAS_mouth": "head",
+        "DIMAS_shirt_collar": "spine",
+        "DIMAS_cargo_pocket": "thigh.",
+        "DIMAS_cargo_flap": "thigh.",
+        "DIMAS_sleeve_cuff": "upper_arm.",
+        "DIMAS_shoe_tongue": "foot.",
+        "DIMAS_shoelace": "foot.",
+    }
+    for prefix, expected_bone in detail_bone_checks.items():
+        matches = [obj for obj in bpy.data.objects if obj.type == "MESH" and obj.name.startswith(prefix)]
+        if not matches:
+            errors.append("Missing expected character detail mesh: " + prefix)
+            continue
+        for obj in matches:
+            groups = {group.name for group in obj.vertex_groups}
+            if not any(name == expected_bone or name.startswith(expected_bone) for name in groups):
+                errors.append("%s is not weighted to expected bone group %s" % (obj.name, expected_bone))
+            if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
+                errors.append("%s has no Dimas armature modifier" % obj.name)
+
 for action_name in expected_actions:
     action = bpy.data.actions.get(action_name)
     if action is not None and not any(len(fc.keyframe_points) for fc in action.fcurves):
