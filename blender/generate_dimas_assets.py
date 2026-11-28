@@ -28,6 +28,10 @@ WHITE=mat("Sneaker | off white",(.82,.82,.78))
 RUBBER=mat("Sole | near black",(.025,.025,.03))
 BLUE=mat("Accent | muted blue",(.12,.28,.42))
 GREEN=mat("Environment | garden green",(.12,.28,.13))
+LEAF=mat("Environment | leaf green",(.16,.38,.17))
+BARK=mat("Environment | tree bark",(.20,.10,.055))
+METAL=mat("Environment | painted metal",(.16,.18,.19))
+YELLOW=mat("Environment | road marking",(.92,.68,.12))
 WALL=mat("Environment | warm plaster",(.63,.48,.34))
 ROAD=mat("Environment | asphalt",(.10,.11,.12))
 
@@ -65,11 +69,21 @@ def make_character(name, x, hair=HAIR, shirt=BLACK, pants=GREY, skin=SKIN, shoes
     for i in range(9):
         ang=(i/9)*math.tau
         uv(name+f"_curl_{i}",(math.cos(ang)*.31,math.sin(ang)*.28,3.68+(.035 if i%2 else 0)),(.13,.13,.14),hair,root,12,8)
-    # face: eyes, brows, nose, smile
+    # face: ears, layered eyes, brows, nose and a subtle smile
     for side in (-1,1):
-        uv(name+"_eye",(side*.15,-.355,3.29),(.055,.035,.07),BLACK,root,12,8)
-        cube(name+"_brow",(side*.15,-.37,3.40),(.14,.035,.035),hair,.015,root)
+        uv(name+"_ear",(side*.405,-.005,3.22),(.10,.12,.16),skin,root,12,8)
+        uv(name+"_eye_white",(side*.15,-.365,3.30),(.075,.035,.085),WHITE,root,12,8)
+        uv(name+"_iris",(side*.15,-.397,3.30),(.037,.018,.047),HAIR,root,12,8)
+        uv(name+"_pupil",(side*.15,-.412,3.30),(.018,.012,.026),BLACK,root,10,6)
+        cube(name+"_brow",(side*.15,-.37,3.42),(.15,.035,.035),hair,.015,root)
     uv(name+"_nose",(0,-.39,3.19),(.055,.055,.075),skin,root)
+    cube(name+"_mouth",(0,-.385,3.075),(.13,.025,.022),HAIR,.01,root)
+    # clothing construction details: collar, sleeve cuffs and cargo pockets
+    cube(name+"_shirt_collar",(0,-.225,2.72),(.28,.035,.12),BLACK,.035,root)
+    for side in (-1,1):
+        cube(name+"_cargo_pocket",(side*.22,-.225,1.24),(.22,.055,.24),pants,.025,root)
+        cube(name+"_cargo_flap",(side*.22,-.26,1.34),(.23,.025,.07),pants,.012,root)
+        cube(name+"_sleeve_cuff",(side*.57,0,2.12),(.22,.25,.09),shirt,.025,root)
     # arms
     for side in (-1,1):
         limb(name+"_upper_arm",(side*.48,0,2.62),(side*.60,0,2.10),.13,shirt,root)
@@ -81,6 +95,9 @@ def make_character(name, x, hair=HAIR, shirt=BLACK, pants=GREY, skin=SKIN, shoes
         limb(name+"_thigh",(lx,0,1.82),(lx,0,1.08),.17,pants,root)
         limb(name+"_shin",(lx,0,1.08),(lx,0,.34),.12,pants,root)
         cube(name+"_sneaker",(lx,-.12,.19),(.28,.48,.20),shoes,.055,root)
+        cube(name+"_shoe_tongue",(lx,-.30,.25),(.13,.035,.12),WHITE,.025,root)
+        for lace in range(3):
+            cube(name+"_shoelace",(lx,-.325,.27+lace*.025),(.14,.018,.012),RUBBER,.006,root)
         cube(name+"_sole",(lx,-.12,.095),(.29,.49,.055),RUBBER,.02,root)
     # wristband on Dimas' left wrist
     if name=="DIMAS":
@@ -202,6 +219,13 @@ def create_pose_action(rig, action_name, frames, stride, bounce=0.0, arm_swing=0
 
 def environment():
     cube("Street",(0,2,-.18),(22,9,.3),ROAD,.02)
+    # lane dashes, curbs and a textured drainage edge
+    for i in range(7):
+        cube("Road_center_dashed_line",( -9+i*3,2,-.015),(1.35,.075,.025),YELLOW,.01)
+    cube("Left_curb",(0,-2.65,-.015),(22,.22,.18),WALL,.025)
+    cube("Right_curb",(0,6.55,-.015),(22,.22,.18),WALL,.025)
+    for i in range(12):
+        cube("Drain_grate",( -10+i*1.8,-2.48,.085),(.75,.12,.025),METAL,.008)
     for i in range(5):
         x=-8+i*4
         cube(f"House_{i+1}_body",(x,7,1.5),(3.1,2.8,3),WALL,.08)
@@ -211,6 +235,22 @@ def environment():
             cube(f"House_{i+1}_window",(x+side*.9,5.55,2),(.55,.08,.55),WHITE,.025)
     for x in (-9,-5,0,5,9):
         cube("Sidewalk",(x,0,.02),(1.4,1,.12),WALL,.03)
+    # trees, low fences, street lamps and a complex entrance sign
+    for x in (-9,-4.8,4.8,9):
+        cube("Tree_trunk",(x,-.2,1.05),(.28,.30,2.1),BARK,.05)
+        uv("Tree_crown",(x,-.2,2.65),(.95,.82,1.05),LEAF,None,16,10)
+        for dx,dz in [(-.48,.2),(.42,.35),(0,-.42)]:
+            uv("Tree_leaf_cluster",(x+dx,-.24,2.65+dz),(.48,.42,.52),GREEN,None,12,8)
+    for x in (-7,-5.8,5.8,7):
+        cube("Fence_post",(x,-1.45,.65),(.12,.12,1.3),METAL,.025)
+    for y in (-1.2,-.6,0):
+        cube("Fence_rail",(-6.4,y,.65),(1.3,.08,.09),METAL,.02)
+    for x in (-10,10):
+        cube("Street_lamp_post",(x,-2,2.1),(.10,.10,4.2),METAL,.025)
+        cube("Street_lamp_head",(x,-2,4.2),(.55,.28,.16),YELLOW,.06)
+    cube("Complex_gate_sign",(0,8.7,2.2),(3.5,.22,.75),BLUE,.06)
+    cube("Complex_gate_left",( -2,8.7,1.05),(.18,.18,2.1),METAL,.03)
+    cube("Complex_gate_right",(2,8.7,1.05),(.18,.18,2.1),METAL,.03)
     # camera and light for a useful preview render
     bpy.ops.object.light_add(type="AREA", location=(0,-6,9))
     light=bpy.context.object; light.name="Large soft key"; light.data.energy=1600; light.data.shape="DISK"; light.data.size=7
