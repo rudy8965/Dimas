@@ -69,6 +69,22 @@ for action_name in expected_actions:
     if action is not None and not any(len(fc.keyframe_points) for fc in action.fcurves):
         errors.append("Animation action has no keyframes: " + action_name)
 
+required_sets = {
+    "SET_01_DIMAS_HOUSE_INTERIOR",
+    "SET_02_SMA_CENDANA_ASRI",
+    "SET_03_WARUNG_BU_TINI",
+    "SET_04_POS_RONDA",
+    "SET_05_TAMAN_KOMPLEKS",
+}
+missing_sets = required_sets - set(bpy.data.collections.keys())
+if missing_sets:
+    errors.append("Missing environment collections: " + ", ".join(sorted(missing_sets)))
+else:
+    for collection_name in required_sets:
+        collection = bpy.data.collections[collection_name]
+        if not any(obj.type == "MESH" for obj in collection.objects):
+            errors.append("Environment collection has no mesh props: " + collection_name)
+
 if errors:
     print("DIMAS SCENE VALIDATION FAILED")
     for error in errors:
