@@ -15,23 +15,58 @@
   "shots": [
     {
       "id": "ep001_sh010",
-      "duration_seconds": 3,
-      "subtitle": "Pagi itu, Dimas hampir terlambat lagi."
+      "duration_seconds": 4,
+      "subtitle": "Pernah nggak, kamu bangun tidur dengan perasaan semuanya aman… sampai melihat jam?"
     },
     {
       "id": "ep001_sh020",
-      "duration_seconds": 3,
-      "subtitle": "Ia buru-buru mengambil tas dan berlari keluar rumah."
+      "duration_seconds": 4,
+      "subtitle": "Dimas terduduk kaget. Ternyata waktunya sudah mepet!"
     },
     {
       "id": "ep001_sh030",
-      "duration_seconds": 2.5,
-      "subtitle": "Jalan kompleks masih ramai oleh warga yang memulai aktivitas."
+      "duration_seconds": 5,
+      "subtitle": "Ia punya kebiasaan merasa masih ada lima menit lagi, yang sering berubah jadi setengah jam."
     },
     {
       "id": "ep001_sh040",
-      "duration_seconds": 2.5,
-      "subtitle": "Satu genangan air membuat paginya jadi sedikit lebih heboh."
+      "duration_seconds": 4,
+      "subtitle": "Lho… kok udah jam segini?!"
+    },
+    {
+      "id": "ep001_sh050",
+      "duration_seconds": 5,
+      "subtitle": "Di ruang makan, Ibu Sri sudah menyiapkan sarapan. Ayah Budi membaca berita."
+    },
+    {
+      "id": "ep001_sh060",
+      "duration_seconds": 6,
+      "subtitle": "Sarapan dulu. Jangan cuma bawa panik. Dina menunjuk tali sepatu Dimas."
+    },
+    {
+      "id": "ep001_sh070",
+      "duration_seconds": 6,
+      "subtitle": "Begitu keluar rumah, Dimas berlari menyusuri jalan kompleks."
+    },
+    {
+      "id": "ep001_sh080",
+      "duration_seconds": 5,
+      "subtitle": "Pelan-pelan, Dimas! seru Pak Joko. Siap, Pak! jawab Dimas."
+    },
+    {
+      "id": "ep001_sh090",
+      "duration_seconds": 5,
+      "subtitle": "Untungnya, Dimas tiba tepat sebelum gerbang ditutup."
+    },
+    {
+      "id": "ep001_sh100",
+      "duration_seconds": 6,
+      "subtitle": "Ponselnya bergetar. Alarm ternyata disetel untuk hari Minggu!"
+    },
+    {
+      "id": "ep001_sh110",
+      "duration_seconds": 5,
+      "subtitle": "Dimas hanya bisa tersenyum malu. Kalau kamu, apa yang paling sering bikin terlambat?"
     }
   ]
 }
