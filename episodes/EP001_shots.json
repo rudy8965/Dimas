@@ -2,30 +2,24 @@
   "episode_id": "EP001",
   "title": "Pagi yang Hampir Terlambat",
   "fps": 24,
-  "resolution": {
-    "shorts": [
-      1080,
-      1920
-    ],
-    "long": [
-      1920,
-      1080
-    ]
-  },
+  "resolution": [
+    1080,
+    1920
+  ],
   "shots": [
     {
       "id": "ep001_sh010",
-      "duration_seconds": 3,
+      "duration_seconds": 4,
       "aspect_ratio": "9:16",
-      "location": "dimas_house_kitchen",
+      "location": "dimas_house_bedroom",
       "characters": [
         "dimas"
       ],
-      "action": "DIMAS_IDLE_BREATHING",
-      "description": "Dimas terbangun dan tersadar waktu sudah mepet.",
+      "action": "DIMAS_SEARCH_BLOCKOUT",
+      "description": "Mata Dimas terbuka; ia meraih ponsel dan melihat jam.",
       "camera": {
         "location": [
-          4,
+          34,
           -8,
           4.2
         ],
@@ -36,21 +30,54 @@
         ],
         "lens": 50
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_Phone_Body",
+        "EP001_Phone_Screen"
+      ]
     },
     {
       "id": "ep001_sh020",
-      "duration_seconds": 3,
+      "duration_seconds": 4,
       "aspect_ratio": "9:16",
-      "location": "dimas_house_kitchen",
+      "location": "dimas_house_bedroom",
       "characters": [
         "dimas"
       ],
-      "action": "DIMAS_RUN_BLOCKOUT",
-      "description": "Dimas bergegas mengambil tas dan berlari keluar.",
+      "action": "DIMAS_JUMP_BLOCKOUT",
+      "description": "Dimas terduduk kaget setelah melihat waktu di layar ponsel.",
       "camera": {
         "location": [
-          5,
+          34,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 50
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_Phone_Body",
+        "EP001_Phone_Screen"
+      ]
+    },
+    {
+      "id": "ep001_sh030",
+      "duration_seconds": 5,
+      "aspect_ratio": "9:16",
+      "location": "dimas_house_bedroom",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_SEARCH_BLOCKOUT",
+      "description": "Dimas melompat turun, mencari kaus kaki dan membuka lemari.",
+      "camera": {
+        "location": [
+          35,
           -9,
           3.2
         ],
@@ -61,18 +88,118 @@
         ],
         "lens": 42
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_Sock_Left",
+        "EP001_Sock_Right",
+        "EP001_Folded_Uniform"
+      ]
     },
     {
-      "id": "ep001_sh030",
-      "duration_seconds": 2.5,
+      "id": "ep001_sh040",
+      "duration_seconds": 4,
+      "aspect_ratio": "9:16",
+      "location": "dimas_house_bedroom",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_SEARCH_BLOCKOUT",
+      "description": "Dimas merapikan rambut di depan cermin sambil menyampirkan tas.",
+      "camera": {
+        "location": [
+          35,
+          -9,
+          3.2
+        ],
+        "rotation_euler_degrees": [
+          76,
+          0,
+          28
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_School_Bag",
+        "EP001_Folded_Uniform"
+      ]
+    },
+    {
+      "id": "ep001_sh050",
+      "duration_seconds": 5,
+      "aspect_ratio": "9:16",
+      "location": "dimas_house_dining_room",
+      "characters": [
+        "dimas",
+        "ibu_sri",
+        "budi"
+      ],
+      "action": "DIMAS_RUN_BLOCKOUT",
+      "description": "Dimas bergegas masuk ruang makan mengambil roti; Ayah Budi dan Ibu Sri sudah di sana.",
+      "camera": {
+        "location": [
+          27,
+          -8,
+          3.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_Bread",
+        "EP001_Water_Bottle"
+      ]
+    },
+    {
+      "id": "ep001_sh060",
+      "duration_seconds": 6,
+      "aspect_ratio": "9:16",
+      "location": "dimas_house_dining_room",
+      "characters": [
+        "dimas",
+        "ibu_sri",
+        "dina"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Ibu Sri menggeser botol minum; Dina menunjuk tali sepatu Dimas.",
+      "camera": {
+        "location": [
+          27,
+          -8,
+          3.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP001_Water_Bottle",
+        "EP001_Bread"
+      ],
+      "character_actions": {
+        "ibu_sri": "IBU_SRI_TALK_BLOCKOUT",
+        "dina": "DINA_TALK_BLOCKOUT"
+      }
+    },
+    {
+      "id": "ep001_sh070",
+      "duration_seconds": 6,
       "aspect_ratio": "9:16",
       "location": "kompleks_main_street",
       "characters": [
         "dimas"
       ],
-      "action": "DIMAS_WALK_BLOCKOUT",
-      "description": "Dimas berlari kecil menyusuri jalan kompleks.",
+      "action": "DIMAS_RUN_BLOCKOUT",
+      "description": "Dimas berlari menyusuri jalan kompleks; kamera tracking mengikuti geraknya.",
       "camera": {
         "location": [
           7,
@@ -85,23 +212,27 @@
           28
         ],
         "lens": 45
-      }
+      },
+      "props": [
+        "EP001_School_Bag"
+      ]
     },
     {
-      "id": "ep001_sh040",
-      "duration_seconds": 2.5,
+      "id": "ep001_sh080",
+      "duration_seconds": 5,
       "aspect_ratio": "9:16",
       "location": "kompleks_main_street",
       "characters": [
-        "dimas"
+        "dimas",
+        "pak_joko"
       ],
-      "action": "DIMAS_JUMP_BLOCKOUT",
-      "description": "Dimas melompat menghindari genangan air.",
+      "action": "DIMAS_RUN_BLOCKOUT",
+      "description": "Dimas menyapa Pak Joko yang sedang menyapu tanpa berhenti berlari.",
       "camera": {
         "location": [
           7,
-          -12,
-          5
+          -11,
+          4.5
         ],
         "rotation_euler_degrees": [
           68,
@@ -109,7 +240,99 @@
           28
         ],
         "lens": 45
+      },
+      "props": [
+        "EP001_School_Bag"
+      ],
+      "character_actions": {
+        "pak_joko": "PAK_JOKO_TALK_BLOCKOUT"
       }
+    },
+    {
+      "id": "ep001_sh090",
+      "duration_seconds": 5,
+      "aspect_ratio": "9:16",
+      "location": "sma_cendana_asri",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Dimas tiba di gerbang sekolah, berhenti dan membungkuk mengambil napas.",
+      "camera": {
+        "location": [
+          64,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_02_SMA_CENDANA_ASRI",
+      "props": [
+        "EP001_School_Bag"
+      ]
+    },
+    {
+      "id": "ep001_sh100",
+      "duration_seconds": 6,
+      "aspect_ratio": "9:16",
+      "location": "sma_cendana_asri",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_SEARCH_BLOCKOUT",
+      "description": "Ponsel bergetar dari dalam tas; Dimas sadar alarm disetel untuk hari Minggu.",
+      "camera": {
+        "location": [
+          64,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 50
+      },
+      "environment_collection": "SET_02_SMA_CENDANA_ASRI",
+      "props": [
+        "EP001_Phone_Body",
+        "EP001_Phone_Screen",
+        "EP001_School_Bag"
+      ]
+    },
+    {
+      "id": "ep001_sh110",
+      "duration_seconds": 5,
+      "aspect_ratio": "9:16",
+      "location": "sma_cendana_asri",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Dimas menatap kamera dengan senyum kikuk setelah menyadari kesalahannya.",
+      "camera": {
+        "location": [
+          64,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 50
+      },
+      "environment_collection": "SET_02_SMA_CENDANA_ASRI",
+      "props": [
+        "EP001_School_Bag"
+      ]
     }
   ]
 }
