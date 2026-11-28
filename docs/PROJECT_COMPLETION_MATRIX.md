@@ -1,27 +1,21 @@
 # Project Completion Matrix
 
-## Current delivery status
-
-| Deliverable | Current state | Remaining before publication |
+| Area | Current implementation | Still needed for publication quality |
 |---|---|---|
 | Story world and character canon | Documented | Final visual approvals and continuity review |
-| EP001 and EP002 scripts | Drafted | Editorial and dialogue polish |
-| Shorts and long-form manifests | Created and structurally validated | Final editorial approval |
-| Character models and rigs | Procedural Blender blockouts; selected cast has starter rigs | Final topology, textures, polished skinning, facial rigs |
-| Environments and props | Procedural blockout sets and story props | Detailed set dressing, UVs, final materials |
-| Animation | Starter blocking clips and per-shot action selection | Polished acting, transitions, facial animation, lip-sync |
-| Frame rendering | Blender build and preview pipeline passed; blank/missing frame gate added | Full renders must complete and be visually reviewed |
-| Voice | Indonesian eSpeak guide narration integrated into batch workflow | Human/professional voice acting, pronunciation and emotion review |
-| Music and sound effects | Not generated | Licensed music, ambience, foley and mix |
-| MP4 and subtitles | FFmpeg H.264/subtitle assembly pipeline committed | Inspect each exported file end-to-end |
-| Thumbnail | Automatic 1280×720 frame-based generator | Final art direction and approval |
-| Batch production | GitHub Actions matrix workflow for EP001/EP002 Shorts/long-form | Confirm all four artifacts complete successfully |
+| EP001 and EP002 scripts | Drafted with Shorts and long-form manifests | Editorial/dialogue polish |
+| Character models and rigs | Procedural Blender blockouts and starter rigs | Final topology, textures, polished skinning, facial rigs and lip-sync |
+| Environments and props | Procedural blockout sets and episode props | Detailed set dressing, UVs and final materials |
+| Animation | Starter blocking actions selected per shot | Polished acting, transitions, facial animation and secondary motion |
+| Frame rendering | Blender preview pipeline passed; missing/blank frame checks added | Complete render and visual inspection of all frames |
+| Narration | Indonesian eSpeak guide track generated automatically | Human/professional voice acting, pronunciation and emotion review |
+| Music and SFX | Original procedural underscore and simple episode cues generated automatically | Artistic sound design, licensed/recorded foley and final mix |
+| Video and subtitles | H.264 MP4 assembly with embedded subtitles and SRT generation | Full playback and safe-area review |
+| Thumbnail | Automatic 1280×720 frame-based thumbnail | Final graphic design and approval |
+| Batch automation | GitHub Actions matrix for EP001/EP002 Shorts/long-form | Confirm all four artifacts complete successfully |
 
-## Batch render
-The repository contains a batch workflow that renders all four current deliverables. It is triggered by the file `production/RENDER_ALL_EPISODES.trigger` or manually from GitHub Actions. The run status and artifacts are available in the repository's Actions tab.
+## Production entry point
+[Render all DIMAS episode formats](https://github.com/rudy8965/Dimas/actions/workflows/render-all-episodes.yml). The workflow creates four review packages: EP001 Shorts, EP001 long-form, EP002 Shorts, and EP002 long-form.
 
-## Definition of publish-ready
-A successful code validation or Blender preview is not the same as a publish-ready episode. Publish only after all expected frames are rendered, the MP4 is checked, character motion and continuity are approved, subtitles are reviewed in safe areas, voiceover is checked, and licensed music/SFX are added where required.
-
-## Honest asset status
-Current characters, environments, props, and animation remain procedural blockouts. The integrated eSpeak voice is a temporary synthetic guide track, not final voice acting. The workflow does not create music or sound effects automatically.
+## Acceptance gate
+A successful code validation or Blender preview is not the same as a publish-ready episode. Before publishing, inspect every MP4 end-to-end; verify character identity, camera framing, movement, continuity, subtitle timing/safe areas, narration pronunciation, music/SFX balance, and thumbnail. Current assets remain procedural blockouts and audio remains synthetic/procedural guide material.
