@@ -139,6 +139,8 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
             if "base_x" not in prop:
                 prop["base_x"] = prop.location.x
             prop.location.x = float(prop["base_x"]) + delta
+            prop.hide_render = prop.name not in active_props
+            prop.hide_viewport = prop.name not in active_props
     active = set(shot["characters"])
     for extra_name in ("BIMO", "RENO", "NISA"):
         extra_collection = bpy.data.collections.get("CHARACTER_" + extra_name)
