@@ -29,3 +29,13 @@ blender --background dimas_starter_scene.blend --python blender/assemble_shots.p
 ```
 
 The renderer creates image sequences. Add `--preview-only` with `--render` to render only the first frame of each shot as a quick smoke test. GitHub Actions runs this preview render for all shots and includes the PNGs in its artifact. Audio mixing, subtitles, final MP4 assembly, location-specific set dressing, and production-quality animation are not yet included.
+
+## Assembly video MP4 + subtitle
+
+Set subtitle text and optional audio paths in `episodes/EP001_edit.json`. After rendering the complete PNG sequences (not preview-only), install FFmpeg and run:
+
+```bash
+python scripts/assemble_episode.py --manifest episodes/EP001_edit.json --output build/EP001.mp4
+```
+
+The script checks that every expected frame exists, writes an SRT subtitle file, and assembles an H.264 MP4. Voiceover and music are optional; set `voiceover_file` and `music_file` to paths relative to the repository root when available. This is an editing/assembly utility, not an automatic narration generator. Balance and ducking of multiple audio tracks are not yet implemented.
