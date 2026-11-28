@@ -20,6 +20,10 @@ Dimas belajar bertanggung jawab tanpa kehilangan spontanitasnya. Tiap episode pu
 | 07 | Rahasia Kecil Dina | Dimas tanpa sengaja mengetahui Dina sedang menghadapi masalah. | Menghormati privasi dan menjadi saudara yang suportif. |
 | 08 | Malam Pentas Cendana | Persiapan acara kompleks kacau ketika beberapa orang absen. | Dimas belajar memimpin dan membagi tugas. |
 
+## Progress produksi
+- EP001: naskah, storyboard, manifest shot dan edit tersedia; set dan karakter masih blockout.
+- EP002: naskah lengkap, shot manifest 9:16/16:9, dan edit/subtitle manifest tersedia; menunggu aset karakter pendukung, properti, render penuh, dan QC.
+
 ## Aturan kesinambungan serial
 1. Jangan mengulang konflik episode sebelumnya seolah belum pernah terjadi.
 2. Benda, janji, dan informasi yang muncul harus punya status jelas di continuity log.
