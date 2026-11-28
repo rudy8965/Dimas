@@ -65,6 +65,10 @@ jobs:
         run: |
           xvfb-run -a blender --background build/dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest "${{ steps.select.outputs.shots }}" --output "${{ steps.select.outputs.render_dir }}" --render
 
+      - name: Check every rendered frame
+        run: |
+          python scripts/check_render_frames.py --manifest "${{ steps.select.outputs.shots }}" --render-dir "${{ steps.select.outputs.render_dir }}"
+
       - name: Assemble MP4 and subtitles
         run: |
           python scripts/assemble_episode.py --manifest "${{ steps.select.outputs.edit }}" --render-dir "../${{ steps.select.outputs.render_dir }}" --output "${{ steps.select.outputs.output }}"
