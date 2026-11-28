@@ -15,6 +15,8 @@ expected_actions = {
     "DIMAS_RUN_BLOCKOUT",
     "DIMAS_IDLE_BREATHING",
     "DIMAS_JUMP_BLOCKOUT",
+    "DIMAS_SEARCH_BLOCKOUT",
+    "DIMAS_APOLOGIZE_BLOCKOUT",
 }
 missing = expected_actions - set(bpy.data.actions.keys())
 if missing:
@@ -78,6 +80,10 @@ for character_name in supporting_characters:
         character_name + "_IDLE_BREATHING",
         character_name + "_WALK_BLOCKOUT",
     }
+    if character_name == "RAKA":
+        required_support_actions.add("RAKA_REACT_BLOCKOUT")
+    else:
+        required_support_actions.add(character_name + "_TALK_BLOCKOUT")
     support_actions.extend(required_support_actions)
     missing_support_actions = required_support_actions - set(bpy.data.actions.keys())
     if missing_support_actions:
