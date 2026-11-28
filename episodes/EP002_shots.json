@@ -37,7 +37,11 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP002_Wallet_Body",
+        "EP002_Wallet_Fold"
+      ]
     },
     {
       "id": "ep002_sh020",
@@ -64,7 +68,12 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP002_SchoolBag_Main",
+        "EP002_SchoolBag_FrontPocket",
+        "EP002_SchoolBag_TopFlap"
+      ]
     },
     {
       "id": "ep002_sh030",
@@ -115,7 +124,14 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_02_SMA_CENDANA_ASRI"
+      "environment_collection": "SET_02_SMA_CENDANA_ASRI",
+      "props": [
+        "EP002_SchoolBag_Main",
+        "EP002_SchoolBag_FrontPocket",
+        "EP002_Banknote_00",
+        "EP002_Banknote_01",
+        "EP002_Banknote_02"
+      ]
     },
     {
       "id": "ep002_sh050",
@@ -141,7 +157,12 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP002_Banknote_00",
+        "EP002_Banknote_01",
+        "EP002_Banknote_02"
+      ]
     },
     {
       "id": "ep002_sh060",
@@ -167,7 +188,10 @@
         ],
         "lens": 45
       },
-      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR",
+      "props": [
+        "EP002_SchoolBag_Main"
+      ]
     }
   ]
 }
