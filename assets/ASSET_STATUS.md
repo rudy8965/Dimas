@@ -15,3 +15,14 @@ Status awal repositori. Folder ini adalah struktur kerja; aset final belum diung
 | Thumbnails | per-episode thumbnail exports | Belum dibuat |
 
 Update status only when actual files are committed or stored in an identified external asset store. Use Git LFS or external object storage for large binary assets.
+
+## Episode 02 — Uang Jajan yang Hilang
+
+- [x] Blockout tas sekolah dengan saku depan dan penutup.
+- [x] Blockout dompet dan tiga lembar uang.
+- [x] Blockout tiga buku sekolah dan bola mainan kecil.
+- [ ] Model final bertekstur, UV, material produksi, dan pemeriksaan skala.
+- [ ] Model/rig karakter pendukung Raka, Ibu Sri, Reno, dan Bu Tini.
+- [ ] Properti ditempatkan dan diperiksa melalui render shot final.
+
+Aset di atas dibuat sebagai geometri blockout procedural di koleksi `PROPS_EP002_UANG_JAJAN`; belum merupakan aset final siap tayang.
