@@ -136,7 +136,9 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
         # Props are authored at the house set origin (x=30); move to this set.
         delta = offset - 30
         for prop in props_collection.objects:
-            prop.location.x += delta
+            if "base_x" not in prop:
+                prop["base_x"] = prop.location.x
+            prop.location.x = float(prop["base_x"]) + delta
     active = set(shot["characters"])
     requested = dict(shot.get("character_actions", {}))
     requested["dimas"] = shot["action"]
