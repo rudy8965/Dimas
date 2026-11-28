@@ -120,7 +120,7 @@ def add_basic_armature(root):
         if obj.type != "MESH":
             continue
         n=obj.name.lower()
-        side="L" if ("_l" in n or "left" in n or "wristband" in n and "dimas" in n) else "R"
+        side="L" if obj.location.x < 0 else "R"
         if "_torso" in n or "_neck" in n:
             bone="spine"
         elif any(k in n for k in ("_head","_hair","_curl","_eye","_brow","_nose")):
@@ -154,6 +154,18 @@ def animate_root(rig, action_name, distance, frames, bounce):
         rig.location.x=loc; rig.keyframe_insert(data_path="location",frame=f,group="Root")
     for f,z in [(1,0),(frames//4,bounce),(frames//2,0),(3*frames//4,bounce),(frames,0)]:
         rig.location.z=z; rig.keyframe_insert(data_path="location",frame=f,group="Root")
+    # Alternating limb poses create a readable walk-blocking cycle.
+    pose=rig.pose
+    keys=[(1,-.48),(13,0),(25,.48),(37,0),(48,-.48)]
+    for bone_name,phase in [
+        ("thigh.L",1),("thigh.R",-1),
+        ("upper_arm.L",-1),("upper_arm.R",1)]:
+        pb=pose.bones.get(bone_name)
+        if pb:
+            pb.rotation_mode="XYZ"
+            for frame,angle in keys:
+                pb.rotation_euler.y=angle*phase
+                pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone_name)
     for fc in action.fcurves:
         for kp in fc.keyframe_points: kp.interpolation="BEZIER"
     return action
