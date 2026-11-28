@@ -107,7 +107,7 @@ def main():
             if not audio.is_file():
                 raise FileNotFoundError(f"Missing {key}: {audio}")
             command += ["-i", str(audio)]
-            audio_inputs.append(audio)
+            audio_inputs.append((key, audio))
 
     style = data.get("subtitle_style", {})
     margin = int(style.get("margin_v", 150 if data.get("aspect_ratio") == "9:16" else 64))
@@ -127,8 +127,7 @@ def main():
     if audio_inputs:
         labels = []
         filters = []
-        for index, audio in enumerate(audio_inputs, start=1):
-            key = ('voiceover_file', 'music_file', 'sfx_file')[index - 1]
+        for index, (key, audio) in enumerate(audio_inputs, start=1):
             volume = {'voiceover_file': '1.0', 'music_file': '0.16', 'sfx_file': '0.48'}[key]
             label = 'a' + str(index)
             filters.append('[' + str(index) + ':a]volume=' + volume + '[' + label + ']')
