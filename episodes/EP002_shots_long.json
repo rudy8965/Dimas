@@ -1,0 +1,167 @@
+{
+  "episode_id": "EP002_LONG",
+  "title": "Uang Jajan yang Hilang",
+  "fps": 24,
+  "resolution": {
+    "shorts": [
+      1080,
+      1920
+    ],
+    "long": [
+      1920,
+      1080
+    ]
+  },
+  "shots": [
+    {
+      "id": "ep002_sh010",
+      "duration_seconds": 3,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_bedroom",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Dimas membuka dompet kecil dan sadar uang jajannya tidak ada.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+    },
+    {
+      "id": "ep002_sh020",
+      "duration_seconds": 4,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_living_room",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_RUN_BLOCKOUT",
+      "description": "Dimas mencari uang di sekitar sofa dan meja.",
+      "camera": {
+        "location": [
+          5,
+          -9,
+          3.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+    },
+    {
+      "id": "ep002_sh030",
+      "duration_seconds": 4,
+      "aspect_ratio": "16:9",
+      "location": "warung_bu_tini",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_WALK_BLOCKOUT",
+      "description": "Dimas berjalan ke warung untuk bertanya kepada Bu Tini.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          3.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_03_WARUNG_BU_TINI"
+    },
+    {
+      "id": "ep002_sh040",
+      "duration_seconds": 4,
+      "aspect_ratio": "16:9",
+      "location": "sma_cendana_asri",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Kilas balik Dimas memasukkan uang ke saku samping tas.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          4.2
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_02_SMA_CENDANA_ASRI"
+    },
+    {
+      "id": "ep002_sh050",
+      "duration_seconds": 4,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_living_room",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_WALK_BLOCKOUT",
+      "description": "Dimas pulang dan meminta maaf kepada Raka.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          3.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+    },
+    {
+      "id": "ep002_sh060",
+      "duration_seconds": 3,
+      "aspect_ratio": "16:9",
+      "location": "dimas_house_living_room",
+      "characters": [
+        "dimas"
+      ],
+      "action": "DIMAS_IDLE_BREATHING",
+      "description": "Dimas dan Raka berdamai setelah uang ditemukan.",
+      "camera": {
+        "location": [
+          4,
+          -8,
+          3.5
+        ],
+        "rotation_euler_degrees": [
+          68,
+          0,
+          24
+        ],
+        "lens": 45
+      },
+      "environment_collection": "SET_01_DIMAS_HOUSE_INTERIOR"
+    }
+  ]
+}
