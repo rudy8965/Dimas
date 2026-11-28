@@ -2,25 +2,27 @@
 
 Serial animasi 3D slice-of-life tentang remaja Indonesia dan kehidupan warga Kompleks Cendana Asri.
 
-## Mulai produksi
-1. Baca `docs/CHARACTER_BIBLE.md`, `docs/WORLD_BIBLE.md`, dan `docs/CONTINUITY_RULES.md`.
-2. Buka [Render DIMAS episode video](https://github.com/rudy8965/Dimas/actions/workflows/render-episode.yml).
-3. Tekan **Run workflow**, pilih EP001 atau EP002, lalu pilih Shorts atau long-form.
-4. Setelah workflow sukses, unduh artifact `*-ready-to-review` dari halaman run. Isinya MP4, thumbnail, WAV narasi sementara, dan file Blender.
+## Produksi otomatis
+1. Buka [Render all DIMAS episode formats](https://github.com/rudy8965/Dimas/actions/workflows/render-all-episodes.yml).
+2. Tekan **Run workflow** (atau workflow berjalan saat file trigger produksi diperbarui).
+3. Sistem merender EP001 dan EP002 dalam format Shorts dan long-form.
+4. Unduh artifact `*-ready-to-review` dari halaman Actions.
 
-## Otomasi yang tersedia
-- Blender scene generation dan shot rendering.
-- Manifest validation dan automated frame checks (missing frames, resolution, blank/near-uniform images).
-- MP4 H.264 assembly dan embedded subtitles.
-- Thumbnail 1280×720.
-- Synthetic Indonesian guide narration using eSpeak, generated from subtitle text.
+Setiap artifact berisi MP4 H.264 dengan subtitle, thumbnail 1280×720, WAV narasi panduan Indonesia, musik instrumental orisinal sintetis, efek suara sederhana, dan file Blender.
 
-## Status kualitas
-Model, rig, set, properti, dan animasi yang ada masih **procedural blockout**. TTS merupakan suara panduan sintetis, bukan voice acting final. Musik dan sound effects belum dibuat. Lakukan review visual/audio menyeluruh sebelum mengunggah episode.
+## Yang diotomatisasi
+- Pembuatan scene Blender, karakter, set, props, dan aksi blocking.
+- Pemeriksaan manifest, jumlah frame, resolusi, dan frame kosong.
+- Render Shorts 1080×1920 dan long-form 1920×1080 pada 24 fps.
+- Perakitan MP4, subtitle aman, narasi panduan, musik, dan efek suara.
+- Thumbnail otomatis 1280×720.
 
-## Episode
+## Status kualitas yang jujur
+Karakter, rig, set, props, dan animasi saat ini adalah **procedural blockout**. Narasi eSpeak adalah suara sintetis panduan, bukan voice acting manusia. Musik dan efek suara dihasilkan secara prosedural dan perlu penilaian artistik. Belum ada facial rig/lip-sync final. Karena itu setiap MP4 harus ditonton dan diperiksa sebelum publikasi; jangan menganggap hasil otomatis sebagai animasi final premium.
+
+## Episode saat ini
 - EP001 — Pagi yang Hampir Terlambat.
 - EP002 — Uang Jajan yang Hilang.
 
-## Security
+## Keamanan
 Jangan commit GitHub token, API key, atau password. Gunakan GitHub Actions Secrets untuk kredensial.
