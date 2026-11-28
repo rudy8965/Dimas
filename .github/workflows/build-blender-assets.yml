@@ -28,6 +28,7 @@ jobs:
           xvfb-run -a blender --background --python ../blender/generate_dimas_assets.py
           blender --background dimas_starter_scene.blend --python ../blender/validate_generated_scene.py
           blender --background dimas_starter_scene.blend --python ../blender/assemble_shots.py -- --manifest ../episodes/EP001_shots.json --validate-only
+          blender --background dimas_starter_scene.blend --python ../blender/assemble_shots.py -- --manifest ../episodes/EP001_shots_long.json --validate-only
           xvfb-run -a blender --background dimas_starter_scene.blend --python ../blender/assemble_shots.py -- --manifest ../episodes/EP001_shots.json --output shot_previews --render --preview-only
           ls -lah
       - name: Upload generated Blender project
