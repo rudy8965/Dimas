@@ -135,7 +135,8 @@ def configure_shot(scene, rigs, shot, fps, output_dir, render, preview_only=Fals
             continue
         rig, root = pair
         if character_id == "dimas":
-            rig.location.x = offset
+            root.location.x = offset
+            rig.location.x = 0.0
         else:
             root.location.x = offset + relative_x
         if character_id not in active:
