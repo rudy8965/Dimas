@@ -1,10 +1,10 @@
 # Shot manifest — schema and usage
 
-Episode manifests are JSON files stored in `episodes/`. Each shot defines the visible action, camera, framing, duration, characters, and continuity context. The current starter renderer supports Dimas and four blockout actions.
+Episode manifests are JSON files stored in `episodes/`. Each shot defines the visible action, camera, framing, duration, characters, and continuity context. The current starter renderer supports Dimas, Raka, Ibu Sri, and Bu Tini with per-shot action selection. Shorts full renders are 1080×1920 and long-form full renders are 1920×1080; CI preview-only renders use half-resolution frames.
 
 ## Required episode fields
 - `episode_id`, `title`, `fps`, `resolution`, `shots`.
-- Each shot: `id`, `duration_seconds`, `aspect_ratio`, `location`, `characters`, `action`, `description`, `camera`. Optional `environment_collection` selects a dedicated environment set. The renderer hides the other sets and offsets the camera and Dimas rig to the selected set origin.
+- Each shot: `id`, `duration_seconds`, `aspect_ratio`, `location`, `characters`, `action`, `description`, `camera`. Optional `environment_collection` selects a dedicated environment set. The renderer hides the other sets and offsets the camera and cast to the selected set origin. Optional `character_actions` overrides default idle clips for supporting characters; optional `props` selects story props for that shot.
 - `camera`: `location` `[x,y,z]`, `rotation_euler_degrees` `[x,y,z]`, and `lens`. Shot frame count is calculated from `duration_seconds × fps`; action clips are looped to fill the shot duration.
 
 ## Supported action names
@@ -28,7 +28,7 @@ Render PNG frame sequences per shot:
 blender --background dimas_starter_scene.blend --python blender/assemble_shots.py -- --manifest episodes/EP001_shots.json --output renders/EP001 --render
 ```
 
-The renderer creates image sequences. Add `--preview-only` with `--render` to render only the first frame of each shot as a quick smoke test. GitHub Actions runs this preview render for all shots and includes the PNGs in its artifact. Audio mixing, subtitles, final MP4 assembly, location-specific set dressing, and production-quality animation are not yet included.
+The renderer creates image sequences. Add `--preview-only` with `--render` to render only the first frame of each shot at half resolution as a quick smoke test. Full renders use 1080×1920 for Shorts and 1920×1080 for long-form. Audio mixing, subtitles, final MP4 assembly, location-specific set dressing, and production-quality animation are not yet included.
 
 ## Assembly video MP4 + subtitle
 
