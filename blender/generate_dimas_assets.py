@@ -386,6 +386,15 @@ def create_ep002_props():
     for i in range(3):
         cube("EP002_SchoolBook_%02d"%i,(x+2.8+i*.10,1.0,.18+i*.10),(.62,.82,.12),[BLUE,GREEN,YELLOW][i],.025)
     uv("EP002_SmallToy_Ball",(x+3.6,-1.2,.18),(.18,.18,.18),YELLOW,None,16,10)
+    # Episode 01 story props share the same managed prop collection.
+    cube("EP001_Phone_Body",(x+1.0,-1.8,.22),(.22,.12,.035),BLACK,.025)
+    cube("EP001_Phone_Screen",(x+1.0,-1.8,.242),(.19,.095,.008),BLUE,.012)
+    cube("EP001_Sock_Left",(x+2.0,-1.8,.12),(.32,.12,.08),WHITE,.035)
+    cube("EP001_Sock_Right",(x+2.35,-1.8,.12),(.32,.12,.08),WHITE,.035)
+    cube("EP001_Folded_Uniform",(x+3.0,-1.8,.22),(.62,.42,.16),WHITE,.04)
+    cube("EP001_Bread",(x-2.2,1.5,.92),(.34,.18,.10),YELLOW,.05)
+    cube("EP001_Water_Bottle",(x-2.7,1.5,.50),(.16,.16,.72),BLUE,.05)
+    cube("EP001_School_Bag",(x+1.8,-1.0,.72),(.72,.38,.95),BLUE,.16)
     for obj in set(bpy.data.objects)-before:
         for old in list(obj.users_collection):
             old.objects.unlink(obj)
@@ -425,6 +434,9 @@ def main():
         ("RAKA",7.0,mat("Raka | mustard",(.62,.39,.10)),GREY),
         ("IBU_SRI",9.5,mat("Ibu Sri | plum",(.34,.13,.28)),mat("Ibu Sri | dark skirt",(.16,.12,.18))),
         ("BU_TINI",12.0,mat("Bu Tini | olive",(.30,.34,.12)),mat("Bu Tini | brown",(.24,.15,.09))),
+        ("BUDI",14.5,mat("Ayah Budi | navy",(.10,.18,.32)),mat("Ayah Budi | charcoal",(.12,.13,.16))),
+        ("DINA",17.0,mat("Dina | coral",(.55,.20,.18)),mat("Dina | dark",(.18,.18,.22))),
+        ("PAK_JOKO",19.5,mat("Pak Joko | green",(.18,.30,.20)),mat("Pak Joko | brown",(.24,.15,.09))),
     ]
     for character_name, x_pos, shirt_mat, pants_mat in support_specs:
         character_root=make_character(character_name,x_pos,shirt=shirt_mat,pants=pants_mat)
