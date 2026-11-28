@@ -401,6 +401,8 @@ def main():
     create_pose_action(rig,"DIMAS_RUN_BLOCKOUT",24,.82,.18, .55)
     create_pose_action(rig,"DIMAS_IDLE_BREATHING",48,.025,.025,.035)
     create_pose_action(rig,"DIMAS_JUMP_BLOCKOUT",32,.16,.32,.12)
+    create_pose_action(rig,"DIMAS_SEARCH_BLOCKOUT",48,.06,.025,.28)
+    create_pose_action(rig,"DIMAS_APOLOGIZE_BLOCKOUT",48,.015,.015,.20)
     rig.animation_data.action=walk_action
     # Supporting cast: blockout meshes plus independent reusable rigs and idle/walk clips.
     # Keep non-featured cast isolated so they never leak into unrelated shots.
@@ -436,6 +438,10 @@ def main():
                 character_collection.objects.link(character_object)
         create_pose_action(character_rig,character_name+"_IDLE_BREATHING",48,.025,.025,.035)
         create_pose_action(character_rig,character_name+"_WALK_BLOCKOUT",48,.42,.06,.32)
+        if character_name == "RAKA":
+            create_pose_action(character_rig,"RAKA_REACT_BLOCKOUT",48,.03,.06,.48)
+        else:
+            create_pose_action(character_rig,character_name+"_TALK_BLOCKOUT",48,.015,.015,.22)
         character_rig.animation_data.action=bpy.data.actions[character_name+"_IDLE_BREATHING"]
     environment()
     create_environment_sets()
