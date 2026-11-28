@@ -59,9 +59,11 @@ def main():
             full=path if os.path.isabs(path) else os.path.abspath(os.path.join(base,"..",path))
             if not os.path.isfile(full): raise FileNotFoundError("Missing audio file: "+full)
             cmd += ["-i",full]; audio.append(full)
-    cmd += ["-vf","subtitles="+srt.replace("\\","/").replace(":","\\:"),"-r",str(fps),"-c:v","libx264","-pix_fmt","yuv420p"]
-    if audio:
-        cmd += ["-c:a","aac","-shortest"]
+    cmd += ["-vf","subtitles="+srt.replace("\\","/").replace(":","\\:"),"-r",str(fps),"-c:v","libx264","-pix_fmt","yuv420p","-t",str(cursor)]
+    if len(audio) == 2:
+        cmd += ["-filter_complex","[1:a]volume=1.0[vo];[2:a]volume=0.18[mu];[vo][mu]amix=inputs=2:duration=longest:dropout_transition=2[aout]","-map","0:v","-map","[aout]","-c:a","aac"]
+    elif len(audio) == 1:
+        cmd += ["-map","0:v","-map","1:a","-c:a","aac"]
     else:
         cmd += ["-an"]
     cmd += [out]
