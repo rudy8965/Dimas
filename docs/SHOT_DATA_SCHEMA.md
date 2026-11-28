@@ -39,3 +39,11 @@ python scripts/assemble_episode.py --manifest episodes/EP001_edit.json --output 
 ```
 
 The script checks that every expected frame exists, writes an SRT subtitle file, and assembles an H.264 MP4. Voiceover and music are optional; set `voiceover_file` and `music_file` to paths relative to the repository root when available. This is an editing/assembly utility, not an automatic narration generator. Balance and ducking of multiple audio tracks are not yet implemented.
+
+## Multiple characters and story props
+
+The renderer supports Dimas plus the currently rigged blockout cast Raka, Ibu Sri, and Bu Tini. Add IDs to each shot's `characters` array; optional `character_actions` can override the default idle action for a supporting character. Episode 02 prop names can be listed in the optional `props` array. The renderer hides props not listed for the current shot and stages the Episode 02 prop collection relative to the selected environment origin.
+
+## One-click full video workflow
+
+Open GitHub Actions → **Render DIMAS episode video** → Run workflow. Choose EP001 or EP002 and Shorts or long-form. The workflow generates the Blender scene, validates the selected manifest, renders all frames, assembles MP4 with subtitles, creates a 1280×720 thumbnail, and uploads the results as a downloadable workflow artifact. This requires GitHub Actions to be enabled and available minutes. Audio is optional and is not synthesized: add licensed voiceover/music files and set their paths in the matching edit manifest before running.
