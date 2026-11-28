@@ -26,6 +26,7 @@ def arguments():
     parser.add_argument("--output", default="renders")
     parser.add_argument("--validate-only", action="store_true")
     parser.add_argument("--render", action="store_true")
+    parser.add_argument("--preview-only", action="store_true", help="Render only the first frame of each shot for a quick pipeline smoke test.")
     return parser.parse_args(argv)
 
 def fail(message):
@@ -73,7 +74,7 @@ def validate_shots(data):
             fail("Shot %s has invalid camera settings." % shot["id"])
     return rig
 
-def configure_shot(scene, rig, shot, fps, output_dir, render):
+def configure_shot(scene, rig, shot, fps, output_dir, render, preview_only=False):
     scene.render.fps = fps
     scene.render.resolution_percentage = 100
     if shot["aspect_ratio"] == "9:16":
@@ -111,7 +112,8 @@ def configure_shot(scene, rig, shot, fps, output_dir, render):
     os.makedirs(shot_dir, exist_ok=True)
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = os.path.join(shot_dir, "frame_")
-    for frame in range(scene.frame_start, scene.frame_end + 1):
+    frames = [scene.frame_start] if preview_only else range(scene.frame_start, scene.frame_end + 1)
+    for frame in frames:
         scene.frame_set(frame)
         scene.render.filepath = os.path.join(shot_dir, "frame_%04d.png" % frame)
         bpy.ops.render.render(write_still=True)
@@ -130,9 +132,9 @@ def main():
     os.makedirs(output, exist_ok=True)
     scene = bpy.context.scene
     for shot in manifest["shots"]:
-        configure_shot(scene, rig, shot, manifest.get("fps", 24), output, True)
+        configure_shot(scene, rig, shot, manifest.get("fps", 24), output, True, args.preview_only)
         print("Rendered shot: %s" % shot["id"])
-    print("Rendered shot sequences to: %s" % output)
+    print("Rendered shot previews to: %s" % output if args.preview_only else "Rendered shot sequences to: %s" % output)
 
 if __name__ == "__main__":
     main()
