@@ -8,6 +8,10 @@ on:
       - "episodes/*.json"
       - ".github/workflows/build-blender-assets.yml"
 
+concurrency:
+  group: dimas-blender-build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
