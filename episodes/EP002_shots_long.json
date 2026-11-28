@@ -15,7 +15,7 @@
   "shots": [
     {
       "id": "ep002_sh010",
-      "duration_seconds": 3,
+      "duration_seconds": 15,
       "aspect_ratio": "16:9",
       "location": "dimas_house_bedroom",
       "characters": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "ep002_sh020",
-      "duration_seconds": 4,
+      "duration_seconds": 20,
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
@@ -65,7 +65,7 @@
     },
     {
       "id": "ep002_sh030",
-      "duration_seconds": 4,
+      "duration_seconds": 25,
       "aspect_ratio": "16:9",
       "location": "warung_bu_tini",
       "characters": [
@@ -90,7 +90,7 @@
     },
     {
       "id": "ep002_sh040",
-      "duration_seconds": 4,
+      "duration_seconds": 25,
       "aspect_ratio": "16:9",
       "location": "sma_cendana_asri",
       "characters": [
@@ -115,7 +115,7 @@
     },
     {
       "id": "ep002_sh050",
-      "duration_seconds": 4,
+      "duration_seconds": 20,
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
@@ -140,7 +140,7 @@
     },
     {
       "id": "ep002_sh060",
-      "duration_seconds": 3,
+      "duration_seconds": 15,
       "aspect_ratio": "16:9",
       "location": "dimas_house_living_room",
       "characters": [
