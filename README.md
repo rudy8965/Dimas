@@ -48,3 +48,8 @@ Episode 001 has separate, consistent framing manifests for each delivery format:
 - Long-form 16:9: `episodes/EP001_shots_long.json` + `episodes/EP001_edit_long.json` (renders to `renders/EP001_LONG`).
 
 Render one format at a time using its matching shot manifest, then run `scripts/assemble_episode.py` with the matching edit manifest and FFmpeg. Keeping separate render folders prevents one format from overwriting the other. The starter workflow currently renders quick first-frame previews; full PNG sequences and final MP4 still require the full render and assembly commands. See `docs/SHOT_DATA_SCHEMA.md` for commands and limitations.
+
+
+## Episode 02 — Uang Jajan yang Hilang
+
+Paket produksi awal Episode 02 tersedia dalam `episodes/EP002_Uang_Jajan_yang_Hilang.md`, manifest shot vertikal dan widescreen (`EP002_shots*.json`), serta manifest subtitle/edit (`EP002_edit*.json`). Manifest ini dapat divalidasi dan dipakai untuk render preview menggunakan pipeline Blender yang sama seperti EP001. Statusnya masih script/storyboard + blockout; karakter pendukung dan properti khusus belum menjadi aset final.
