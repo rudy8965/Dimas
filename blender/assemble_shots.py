@@ -24,12 +24,18 @@ CHARACTER_RIGS = {
     "raka": ("RAKA_ROOT_RIG", "RAKA_ROOT", 1.45),
     "ibu_sri": ("IBU_SRI_ROOT_RIG", "IBU_SRI_ROOT", 1.55),
     "bu_tini": ("BU_TINI_ROOT_RIG", "BU_TINI_ROOT", 1.7),
+    "budi": ("BUDI_ROOT_RIG", "BUDI_ROOT", 1.9),
+    "dina": ("DINA_ROOT_RIG", "DINA_ROOT", 2.1),
+    "pak_joko": ("PAK_JOKO_ROOT_RIG", "PAK_JOKO_ROOT", 2.3),
 }
 DEFAULT_ACTIONS = {
     "dimas": "DIMAS_IDLE_BREATHING",
     "raka": "RAKA_IDLE_BREATHING",
     "ibu_sri": "IBU_SRI_IDLE_BREATHING",
     "bu_tini": "BU_TINI_IDLE_BREATHING",
+    "budi": "BUDI_IDLE_BREATHING",
+    "dina": "DINA_IDLE_BREATHING",
+    "pak_joko": "PAK_JOKO_IDLE_BREATHING",
 }
 
 def arguments():
